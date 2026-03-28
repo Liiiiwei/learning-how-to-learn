@@ -1,4 +1,4 @@
-import Anthropic from '@anthropic-ai/sdk'
+import { GoogleGenerativeAI } from '@google/generative-ai'
 import { v4 as uuidv4 } from 'uuid'
 import type { Card, CategoryId } from './types.js'
 
@@ -28,20 +28,16 @@ interface ParsedCard {
 }
 
 export class CardGenerator {
-  private client: Anthropic
+  private model: ReturnType<GoogleGenerativeAI['getGenerativeModel']>
 
   constructor(apiKey: string) {
-    this.client = new Anthropic({ apiKey })
+    const genAI = new GoogleGenerativeAI(apiKey)
+    this.model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' })
   }
 
   async generate(transcript: string, category?: CategoryId): Promise<Card> {
-    const response = await this.client.messages.create({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 200,
-      messages: [{ role: 'user', content: buildPrompt(transcript, category) }],
-    })
-
-    const text = response.content[0].type === 'text' ? response.content[0].text : ''
+    const result = await this.model.generateContent(buildPrompt(transcript, category))
+    const text = result.response.text()
     const parsed = this.parseResponse(text)
 
     const now = new Date()

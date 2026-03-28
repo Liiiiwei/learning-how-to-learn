@@ -8,10 +8,10 @@ import { handleMessage } from './ws-handler.js'
 import type { ClientMessage, ServerMessage } from './types.js'
 
 const PORT = parseInt(process.env.PORT || '3001', 10)
-const API_KEY = process.env.ANTHROPIC_API_KEY
+const API_KEY = process.env.GEMINI_API_KEY
 
 if (!API_KEY) {
-  console.error('錯誤：請設定 ANTHROPIC_API_KEY 環境變數')
+  console.error('錯誤：請設定 GEMINI_API_KEY 環境變數')
   process.exit(1)
 }
 
