@@ -1,0 +1,72 @@
+<h2>系統架構總覽</h2>
+<p class="subtitle">即時教學看板 — 方案 A 架構</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">系統架構圖</div>
+    <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 14px; line-height: 2;">
+      <div style="display: flex; gap: 32px; align-items: flex-start; justify-content: center; flex-wrap: wrap;">
+
+        <!-- 講師端 -->
+        <div style="border: 2px solid #6366f1; border-radius: 12px; padding: 16px; width: 220px; text-align: center;">
+          <div style="background: #6366f1; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold; margin-bottom: 12px;">🎤 講師端</div>
+          <div style="text-align: left; font-size: 13px; line-height: 1.8;">
+            • 麥克風收音<br>
+            • Web Speech API 即時轉文字<br>
+            • 觸發按鈕 / 快捷鍵 / 語音詞<br>
+            • 控制面板（編輯/刪除卡片）<br>
+            • 看板預覽
+          </div>
+        </div>
+
+        <!-- 後端 -->
+        <div style="border: 2px solid #f59e0b; border-radius: 12px; padding: 16px; width: 220px; text-align: center;">
+          <div style="background: #f59e0b; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold; margin-bottom: 12px;">⚙️ Node.js 後端</div>
+          <div style="text-align: left; font-size: 13px; line-height: 1.8;">
+            • WebSocket 伺服器<br>
+            • 接收逐字稿片段<br>
+            • 呼叫 Claude API 生成卡片<br>
+            • 廣播卡片到所有客戶端<br>
+            • 房間管理（每堂課一個房間）
+          </div>
+        </div>
+
+        <!-- 學員端 -->
+        <div style="border: 2px solid #10b981; border-radius: 12px; padding: 16px; width: 220px; text-align: center;">
+          <div style="background: #10b981; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold; margin-bottom: 12px;">👀 學員端</div>
+          <div style="text-align: left; font-size: 13px; line-height: 1.8;">
+            • 透過網址加入房間<br>
+            • WebSocket 接收即時更新<br>
+            • 看板同步顯示<br>
+            • 純觀看，不可編輯<br>
+            • 新卡片出現時有動畫提示
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 資料流箭頭 -->
+      <div style="text-align: center; margin-top: 24px; font-size: 15px; color: #888;">
+        講師觸發 → 逐字稿送後端 → Claude API 生成卡片 → WebSocket 廣播 → 學員看板即時更新
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>核心技術選擇</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;">
+    <div style="background: rgba(99,102,241,0.1); padding: 12px; border-radius: 8px;">
+      <strong>前端</strong><br>React + TypeScript + Tailwind CSS
+    </div>
+    <div style="background: rgba(245,158,11,0.1); padding: 12px; border-radius: 8px;">
+      <strong>後端</strong><br>Node.js + Express + ws (WebSocket)
+    </div>
+    <div style="background: rgba(16,185,129,0.1); padding: 12px; border-radius: 8px;">
+      <strong>語音辨識</strong><br>Web Speech API（瀏覽器原生）
+    </div>
+    <div style="background: rgba(239,68,68,0.1); padding: 12px; border-radius: 8px;">
+      <strong>AI 生成</strong><br>Claude API（卡片內容 + 自動分類）
+    </div>
+  </div>
+</div>

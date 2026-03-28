@@ -1,0 +1,138 @@
+<h2>講師端介面 v2 — 直式側邊欄</h2>
+<p class="subtitle">窄版設計，適合放在會議分享畫面旁邊</p>
+
+<div class="section">
+  <div class="split">
+
+    <!-- 左邊：模擬螢幕分享主畫面 -->
+    <div class="mockup" style="flex: 2;">
+      <div class="mockup-header">螢幕分享 — 主要教學畫面</div>
+      <div class="mockup-body" style="background: #1a1a2e; color: #e2e8f0; min-height: 580px; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+        <div style="text-align: center; color: #64748b;">
+          <div style="font-size: 48px; margin-bottom: 16px;">💻</div>
+          <div style="font-size: 16px;">你的投影片 / VS Code / Demo 畫面</div>
+          <div style="font-size: 12px; margin-top: 8px;">佔螢幕大部分空間</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右邊：看板側邊欄（學員看到的） -->
+    <div class="mockup" style="flex: 1; max-width: 320px;">
+      <div class="mockup-header">看板側邊欄（約 300px 寬）</div>
+      <div class="mockup-body" style="background: #0f172a; color: #e2e8f0; min-height: 580px; padding: 0; font-size: 12px;">
+
+        <!-- 看板標題 -->
+        <div style="padding: 10px 12px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: bold; font-size: 13px;">📋 React 入門</span>
+          <span style="font-size: 11px; color: #64748b;">👥 12</span>
+        </div>
+
+        <!-- 直式卡片列表，按分類用分隔線 -->
+        <div style="padding: 8px; overflow-y: auto;">
+
+          <!-- 概念區 -->
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; padding: 4px 0;">
+              <div style="width: 10px; height: 10px; background: #6366f1; border-radius: 2px;"></div>
+              <span style="font-size: 11px; font-weight: bold; color: #818cf8; text-transform: uppercase; letter-spacing: 0.5px;">概念</span>
+              <div style="flex: 1; height: 1px; background: #334155;"></div>
+            </div>
+
+            <div style="background: #1e293b; border-radius: 6px; padding: 10px; margin-bottom: 6px; border-left: 3px solid #6366f1;">
+              <div style="font-weight: bold; font-size: 12px; margin-bottom: 3px;">Component 是什麼</div>
+              <div style="font-size: 11px; color: #94a3b8; line-height: 1.5;">可重複使用的 UI 積木，每個負責一小塊畫面，組合成完整頁面</div>
+              <div style="font-size: 10px; color: #475569; margin-top: 4px;">14:32</div>
+            </div>
+
+            <div style="background: #1e293b; border-radius: 6px; padding: 10px; margin-bottom: 6px; border-left: 3px solid #6366f1;">
+              <div style="font-weight: bold; font-size: 12px; margin-bottom: 3px;">Props 傳遞資料</div>
+              <div style="font-size: 11px; color: #94a3b8; line-height: 1.5;">父組件透過 props 向子組件傳遞資料，單向資料流</div>
+              <div style="font-size: 10px; color: #475569; margin-top: 4px;">14:38</div>
+            </div>
+          </div>
+
+          <!-- 案例區 -->
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; padding: 4px 0;">
+              <div style="width: 10px; height: 10px; background: #f59e0b; border-radius: 2px;"></div>
+              <span style="font-size: 11px; font-weight: bold; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px;">案例</span>
+              <div style="flex: 1; height: 1px; background: #334155;"></div>
+            </div>
+
+            <div style="background: #1e293b; border-radius: 6px; padding: 10px; margin-bottom: 6px; border-left: 3px solid #f59e0b;">
+              <div style="font-weight: bold; font-size: 12px; margin-bottom: 3px;">按鈕點擊計數器</div>
+              <div style="font-size: 11px; color: #94a3b8; line-height: 1.5;">用 useState 做一個計數器，示範 state 改變觸發重新渲染</div>
+              <div style="font-size: 10px; color: #475569; margin-top: 4px;">14:35</div>
+            </div>
+          </div>
+
+          <!-- Tips 區 -->
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; padding: 4px 0;">
+              <div style="width: 10px; height: 10px; background: #10b981; border-radius: 2px;"></div>
+              <span style="font-size: 11px; font-weight: bold; color: #34d399; text-transform: uppercase; letter-spacing: 0.5px;">Tips</span>
+              <div style="flex: 1; height: 1px; background: #334155;"></div>
+            </div>
+
+            <div style="background: #1e293b; border-radius: 6px; padding: 10px; margin-bottom: 6px; border-left: 3px solid #10b981;">
+              <div style="font-weight: bold; font-size: 12px; margin-bottom: 3px;">⌨️ 快捷鍵 Ctrl+S</div>
+              <div style="font-size: 11px; color: #94a3b8; line-height: 1.5;">VS Code 存檔後會自動觸發 hot reload，不需要手動重新整理瀏覽器</div>
+              <div style="font-size: 10px; color: #475569; margin-top: 4px;">14:41</div>
+            </div>
+          </div>
+
+          <!-- 進階區 -->
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; padding: 4px 0;">
+              <div style="width: 10px; height: 10px; background: #ef4444; border-radius: 2px;"></div>
+              <span style="font-size: 11px; font-weight: bold; color: #f87171; text-transform: uppercase; letter-spacing: 0.5px;">進階</span>
+              <div style="flex: 1; height: 1px; background: #334155;"></div>
+            </div>
+
+            <div style="text-align: center; padding: 12px; color: #475569; font-size: 11px;">
+              尚無卡片
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 講師控制面板：獨立視窗 -->
+<div class="section" style="margin-top: 24px;">
+  <div class="mockup" style="max-width: 400px;">
+    <div class="mockup-header">講師控制面板（獨立小視窗）</div>
+    <div class="mockup-body" style="background: #0f172a; color: #e2e8f0; padding: 16px; font-size: 12px;">
+
+      <!-- 逐字稿 -->
+      <div style="margin-bottom: 12px;">
+        <div style="font-size: 10px; text-transform: uppercase; color: #64748b; margin-bottom: 6px; letter-spacing: 1px;">🎤 即時逐字稿</div>
+        <div style="background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 8px; height: 60px; overflow-y: auto; font-size: 11px; color: #94a3b8; line-height: 1.5;">
+          ...所以 React 的核心概念就是 component，你可以把它想像成一個一個積木...
+        </div>
+      </div>
+
+      <!-- 觸發按鈕 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px;">
+        <button style="background: #6366f1; color: white; border: none; padding: 8px 4px; border-radius: 6px; font-size: 11px; cursor: pointer;">💡 概念<br><span style="font-size: 9px; opacity: 0.7;">⌘1</span></button>
+        <button style="background: #f59e0b; color: white; border: none; padding: 8px 4px; border-radius: 6px; font-size: 11px; cursor: pointer;">📖 案例<br><span style="font-size: 9px; opacity: 0.7;">⌘2</span></button>
+        <button style="background: #10b981; color: white; border: none; padding: 8px 4px; border-radius: 6px; font-size: 11px; cursor: pointer;">🔧 Tips<br><span style="font-size: 9px; opacity: 0.7;">⌘3</span></button>
+        <button style="background: #ef4444; color: white; border: none; padding: 8px 4px; border-radius: 6px; font-size: 11px; cursor: pointer;">🚀 進階<br><span style="font-size: 9px; opacity: 0.7;">⌘4</span></button>
+      </div>
+
+      <!-- 狀態列 -->
+      <div style="display: flex; justify-content: space-between; align-items: center; color: #64748b; font-size: 11px;">
+        <span>🟢 收音中 ｜ 👥 12 人在線</span>
+        <span style="display: flex; gap: 8px;">
+          <span style="cursor: pointer;">⏸️</span>
+          <span style="cursor: pointer;">🔗</span>
+          <span style="cursor: pointer;">⚙️</span>
+        </span>
+      </div>
+
+    </div>
+  </div>
+</div>

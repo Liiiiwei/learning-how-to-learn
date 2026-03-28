@@ -1,0 +1,105 @@
+<h2>卡片生成流程</h2>
+<p class="subtitle">從講師觸發到學員看到卡片的完整資料流</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">資料流程圖</div>
+    <div class="mockup-body" style="padding: 24px; font-size: 13px; background: #0f172a; color: #e2e8f0;">
+
+      <!-- 時間軸式流程 -->
+      <div style="display: flex; flex-direction: column; gap: 0; max-width: 600px; margin: 0 auto;">
+
+        <!-- Step 1 -->
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="display: flex; flex-direction: column; align-items: center; min-width: 40px;">
+            <div style="width: 32px; height: 32px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">1</div>
+            <div style="width: 2px; height: 40px; background: #334155;"></div>
+          </div>
+          <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; margin-bottom: 8px;">
+            <div style="font-weight: bold; margin-bottom: 4px;">🎤 持續收音 → 逐字稿緩衝區</div>
+            <div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">
+              Web Speech API 持續將語音轉文字<br>
+              保留最近 <strong style="color: #818cf8;">60 秒</strong>的逐字稿在記憶體中（滾動視窗）<br>
+              控制面板即時顯示文字內容
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="display: flex; flex-direction: column; align-items: center; min-width: 40px;">
+            <div style="width: 32px; height: 32px; background: #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">2</div>
+            <div style="width: 2px; height: 40px; background: #334155;"></div>
+          </div>
+          <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; margin-bottom: 8px;">
+            <div style="font-weight: bold; margin-bottom: 4px;">👆 講師觸發</div>
+            <div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">
+              三種觸發方式任選其一：<br>
+              • <strong style="color: #fbbf24;">按鈕點擊</strong>：點控制面板上的分類按鈕<br>
+              • <strong style="color: #fbbf24;">快捷鍵</strong>：⌘1（概念）⌘2（案例）⌘3（Tips）⌘4（進階）<br>
+              • <strong style="color: #fbbf24;">語音觸發詞</strong>：偵測到「重點」「案例」等關鍵詞自動觸發
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="display: flex; flex-direction: column; align-items: center; min-width: 40px;">
+            <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">3</div>
+            <div style="width: 2px; height: 40px; background: #334155;"></div>
+          </div>
+          <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; margin-bottom: 8px;">
+            <div style="font-weight: bold; margin-bottom: 4px;">📡 送出到後端</div>
+            <div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">
+              透過 WebSocket 送出：<br>
+              <code style="background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 11px;">{ transcript: "最近60秒文字...", category: "concept", roomId: "abc123" }</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="display: flex; flex-direction: column; align-items: center; min-width: 40px;">
+            <div style="width: 32px; height: 32px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">4</div>
+            <div style="width: 2px; height: 40px; background: #334155;"></div>
+          </div>
+          <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1; margin-bottom: 8px;">
+            <div style="font-weight: bold; margin-bottom: 4px;">🤖 Claude API 生成卡片</div>
+            <div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">
+              Prompt 指示 AI：<br>
+              • 從逐字稿中提取<strong style="color: #a78bfa;">一個核心重點</strong><br>
+              • 產出結構化 JSON：標題（≤15字）、摘要（≤50字）<br>
+              • 若講師指定分類則使用，否則 AI 自動判斷<br>
+              • 回應時間目標：<strong style="color: #a78bfa;">1-3 秒</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="display: flex; flex-direction: column; align-items: center; min-width: 40px;">
+            <div style="width: 32px; height: 32px; background: #ec4899; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold;">5</div>
+          </div>
+          <div style="background: #1e293b; border-radius: 8px; padding: 12px; flex: 1;">
+            <div style="font-weight: bold; margin-bottom: 4px;">📺 廣播到所有客戶端</div>
+            <div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">
+              WebSocket 廣播卡片到同房間所有人：<br>
+              <code style="background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 11px;">{ title: "Component 是什麼", summary: "可重複使用的UI積木...", category: "concept", time: "14:32" }</code><br>
+              <br>
+              看板插入新卡片 + 淡入動畫 ✨
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 時間預估 -->
+      <div style="text-align: center; margin-top: 24px; padding: 12px; background: #1e293b; border-radius: 8px; max-width: 600px; margin-left: auto; margin-right: auto;">
+        <div style="font-size: 12px; color: #64748b;">觸發到卡片出現的延遲</div>
+        <div style="font-size: 20px; font-weight: bold; color: #34d399; margin-top: 4px;">約 2-4 秒</div>
+        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">網路傳輸 ~100ms + Claude API ~1-3s + 廣播 ~100ms</div>
+      </div>
+
+    </div>
+  </div>
+</div>
