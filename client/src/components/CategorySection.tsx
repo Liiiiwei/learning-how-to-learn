@@ -16,16 +16,16 @@ export default function CategorySection({ category, cards, onDeleteCard }: Categ
           style={{ backgroundColor: category.color }}
         />
         <span
-          className="text-[11px] font-bold uppercase tracking-wide"
+          className="text-xs font-bold tracking-wide"
           style={{ color: category.color }}
         >
           {category.label}
         </span>
         <div className="flex-1 h-px bg-slate-700" />
-        <span className="text-[10px] text-slate-500">{cards.length}</span>
+        <span className="text-xs text-slate-500">{cards.length}</span>
       </div>
       {cards.length === 0 ? (
-        <div className="text-center py-3 text-slate-600 text-xs">尚無卡片</div>
+        <div className="text-center py-3 text-slate-600 text-xs">等待生成中...</div>
       ) : (
         cards.map((card) => (
           <Card key={card.id} card={card} onDelete={onDeleteCard} />

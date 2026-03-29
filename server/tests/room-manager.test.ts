@@ -78,7 +78,7 @@ describe('RoomManager', () => {
     expect(md).toContain('# React 入門')
     expect(md).toContain('## 💡 概念')
     expect(md).toContain('**Component**')
-    expect(md).toContain('## 🔧 Tips')
+    expect(md).toContain('## 🔧 技巧')
     expect(md).toContain('**存檔快捷鍵**')
   })
 

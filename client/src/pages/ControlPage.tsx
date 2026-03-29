@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { useWebSocket } from '../hooks/useWebSocket'
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition'
 import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut'
@@ -13,6 +13,8 @@ export default function ControlPage() {
   const [onlineCount, setOnlineCount] = useState(0)
   const [isGenerating, setIsGenerating] = useState(false)
   const [joined, setJoined] = useState(false)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout>>()
 
   const { isListening, currentText, startListening, stopListening, getBufferedTranscript } =
     useSpeechRecognition()
@@ -20,6 +22,7 @@ export default function ControlPage() {
   const handleMessage = useCallback((msg: ServerMessage) => {
     switch (msg.type) {
       case 'room-created':
+        setJoined(true)
         break
       case 'room-joined':
         setCards(msg.cards)
@@ -51,7 +54,9 @@ export default function ControlPage() {
       }
       case 'error':
         setIsGenerating(false)
-        console.error(msg.message)
+        clearTimeout(errorTimerRef.current)
+        setErrorMsg(msg.message)
+        errorTimerRef.current = setTimeout(() => setErrorMsg(null), 4000)
         break
     }
   }, [roomId])
@@ -59,8 +64,13 @@ export default function ControlPage() {
   const { send, isConnected } = useWebSocket({ onMessage: handleMessage })
 
   useEffect(() => {
+    return () => clearTimeout(errorTimerRef.current)
+  }, [])
+
+  useEffect(() => {
     if (isConnected && roomId && !joined) {
-      send({ type: 'join-room', roomId })
+      // 教師端先建立房間，建立後由 room-created 回呼設定 joined
+      send({ type: 'create-room', roomName: roomId })
     }
   }, [isConnected, roomId, joined, send])
 
@@ -68,6 +78,7 @@ export default function ControlPage() {
     if (joined && !isListening) {
       startListening()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 僅在 joined 變化時自動開始收音
   }, [joined])
 
   const triggerCardGeneration = useCallback(
@@ -101,7 +112,12 @@ export default function ControlPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 flex gap-4 p-4">
+    <div className="min-h-screen bg-slate-950 flex flex-col md:flex-row gap-4 p-4">
+      {errorMsg && (
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 bg-red-900/90 text-red-200 px-4 py-2 rounded-lg text-sm z-50 shadow-lg">
+          {errorMsg}
+        </div>
+      )}
       <ControlPanel
         transcriptText={currentText}
         isListening={isListening}

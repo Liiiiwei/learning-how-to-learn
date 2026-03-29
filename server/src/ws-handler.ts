@@ -5,6 +5,7 @@ type SendFn = (msg: ServerMessage) => void
 type BroadcastFn = (roomId: string, msg: ServerMessage) => void
 type GenerateCardFn = (transcript: string, category?: CategoryId) => Promise<Card>
 
+// 回傳連線所屬的 roomId，供呼叫端追蹤
 export async function handleMessage(
   msg: ClientMessage,
   connectionId: string,
@@ -12,19 +13,19 @@ export async function handleMessage(
   send: SendFn,
   broadcast: BroadcastFn,
   generateCard: GenerateCardFn
-): Promise<void> {
+): Promise<string | undefined> {
   switch (msg.type) {
     case 'create-room': {
       const room = roomManager.createRoom(msg.roomName)
       roomManager.addConnection(room.id, connectionId)
       send({ type: 'room-created', roomId: room.id, roomName: room.name })
-      break
+      return room.id
     }
     case 'join-room': {
       const room = roomManager.getRoom(msg.roomId)
       if (!room) {
         send({ type: 'error', message: `房間 ${msg.roomId} 不存在` })
-        return
+        return undefined
       }
       roomManager.addConnection(msg.roomId, connectionId)
       send({
@@ -37,7 +38,7 @@ export async function handleMessage(
         type: 'online-count',
         count: roomManager.getOnlineCount(msg.roomId),
       })
-      break
+      return room.id
     }
     case 'generate-card': {
       broadcast(msg.roomId, { type: 'card-generating', category: msg.category })
@@ -62,7 +63,7 @@ export async function handleMessage(
       const room = roomManager.getRoom(msg.roomId)
       if (!room) {
         send({ type: 'error', message: `房間 ${msg.roomId} 不存在` })
-        return
+        return undefined
       }
       send({
         type: 'export-result',
@@ -72,4 +73,5 @@ export async function handleMessage(
       break
     }
   }
+  return undefined
 }

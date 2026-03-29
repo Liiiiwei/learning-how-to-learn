@@ -12,7 +12,11 @@ export class RoomManager {
   private rooms = new Map<string, Room>()
 
   createRoom(name: string): Room {
-    const id = uuidv4().slice(0, 8)
+    // 用名稱 slug 作為 ID，讓 URL 可直接對應（限制長度 100）
+    const id = (name.trim().toLowerCase().replace(/\s+/g, '-') || uuidv4().slice(0, 8)).slice(0, 100)
+    // 若房間已存在，直接回傳
+    const existing = this.rooms.get(id)
+    if (existing) return existing
     const room: Room = { id, name, cards: [], connections: new Set() }
     this.rooms.set(id, room)
     return room

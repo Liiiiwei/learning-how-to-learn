@@ -20,11 +20,11 @@ export default function Card({ card, onDelete }: CardProps) {
       <div className="font-bold text-sm mb-1">{card.title}</div>
       <div className="text-xs text-slate-400 leading-relaxed">{card.summary}</div>
       <div className="flex justify-between items-center mt-2">
-        <span className="text-[10px] text-slate-500">{card.timestamp}</span>
+        <span className="text-xs text-slate-500">{card.timestamp}</span>
         {onDelete && (
           <button
             onClick={() => onDelete(card.id)}
-            className="text-[10px] text-slate-500 hover:text-red-400 transition-colors"
+            className="text-xs text-slate-500 hover:text-red-400 transition-colors"
           >
             刪除
           </button>

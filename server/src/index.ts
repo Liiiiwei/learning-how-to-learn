@@ -29,6 +29,7 @@ const roomManager = new RoomManager()
 const cardGenerator = new CardGenerator(API_KEY)
 
 const connectionRooms = new Map<string, string>()
+const connectionWs = new Map<string, WebSocket>()
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' })
@@ -36,6 +37,7 @@ app.get('/health', (_req, res) => {
 
 wss.on('connection', (ws) => {
   const connectionId = uuidv4()
+  connectionWs.set(connectionId, ws)
 
   const send = (msg: ServerMessage) => {
     if (ws.readyState === WebSocket.OPEN) {
@@ -43,15 +45,17 @@ wss.on('connection', (ws) => {
     }
   }
 
+  // 只發送給同房間的連線
   const broadcast = (roomId: string, msg: ServerMessage) => {
     const room = roomManager.getRoom(roomId)
     if (!room) return
     const payload = JSON.stringify(msg)
-    wss.clients.forEach((client) => {
-      if (client.readyState === WebSocket.OPEN) {
+    for (const connId of room.connections) {
+      const client = connectionWs.get(connId)
+      if (client && client.readyState === WebSocket.OPEN) {
         client.send(payload)
       }
-    })
+    }
   }
 
   const generateCard = (transcript: string, category?: string) => {
@@ -61,12 +65,11 @@ wss.on('connection', (ws) => {
   ws.on('message', async (data) => {
     try {
       const msg: ClientMessage = JSON.parse(data.toString())
-      if (msg.type === 'create-room' || msg.type === 'join-room') {
-        if ('roomId' in msg) {
-          connectionRooms.set(connectionId, msg.roomId)
-        }
+      const roomId = await handleMessage(msg, connectionId, roomManager, send, broadcast, generateCard)
+      // handleMessage 回傳 roomId 時，追蹤連線所屬的房間
+      if (roomId) {
+        connectionRooms.set(connectionId, roomId)
       }
-      await handleMessage(msg, connectionId, roomManager, send, broadcast, generateCard)
     } catch (error) {
       send({ type: 'error', message: '訊息格式錯誤' })
     }
@@ -77,14 +80,20 @@ wss.on('connection', (ws) => {
     if (roomId) {
       roomManager.removeConnection(roomId, connectionId)
       connectionRooms.delete(connectionId)
+      // 通知同房間的其他成員
       const count = roomManager.getOnlineCount(roomId)
-      const payload = JSON.stringify({ type: 'online-count', count })
-      wss.clients.forEach((client) => {
-        if (client.readyState === WebSocket.OPEN) {
-          client.send(payload)
+      const room = roomManager.getRoom(roomId)
+      if (room) {
+        const payload = JSON.stringify({ type: 'online-count', count })
+        for (const connId of room.connections) {
+          const client = connectionWs.get(connId)
+          if (client && client.readyState === WebSocket.OPEN) {
+            client.send(payload)
+          }
         }
-      })
+      }
     }
+    connectionWs.delete(connectionId)
   })
 })
 

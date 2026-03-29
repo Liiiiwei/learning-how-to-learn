@@ -37,5 +37,9 @@ export default function BoardPage() {
     }
   }, [isConnected, roomId, joined, send])
 
-  return <Board roomName={roomId} cards={cards} onlineCount={onlineCount} />
+  return (
+    <div className="min-h-screen bg-slate-950 flex justify-center">
+      <Board roomName={roomId} cards={cards} onlineCount={onlineCount} />
+    </div>
+  )
 }

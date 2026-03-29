@@ -15,7 +15,7 @@ const SHORTCUT_LABELS: Record<CategoryId, string> = {
 export default function TriggerButtons({ onTrigger, isGenerating }: TriggerButtonsProps) {
   return (
     <div>
-      <div className="text-[10px] uppercase text-slate-500 mb-1.5 tracking-wider">
+      <div className="text-xs text-slate-500 mb-1.5 tracking-wider">
         生成卡片
       </div>
       <div className="grid grid-cols-4 gap-1.5">
@@ -30,7 +30,7 @@ export default function TriggerButtons({ onTrigger, isGenerating }: TriggerButto
             <span>
               {cat.icon} {cat.label}
             </span>
-            <span className="text-[9px] opacity-70">{SHORTCUT_LABELS[cat.id]}</span>
+            <span className="text-[10px] opacity-70">{SHORTCUT_LABELS[cat.id]}</span>
           </button>
         ))}
       </div>

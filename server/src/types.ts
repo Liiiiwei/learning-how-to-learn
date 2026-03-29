@@ -10,7 +10,7 @@ export interface Category {
 export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'concept', label: '概念', color: '#6366f1', icon: '💡' },
   { id: 'example', label: '案例', color: '#f59e0b', icon: '📖' },
-  { id: 'tips', label: 'Tips', color: '#10b981', icon: '🔧' },
+  { id: 'tips', label: '技巧', color: '#10b981', icon: '🔧' },
   { id: 'advanced', label: '進階', color: '#ef4444', icon: '🚀' },
 ]
 

@@ -15,7 +15,7 @@ export default function TranscriptDisplay({ text }: TranscriptDisplayProps) {
 
   return (
     <div>
-      <div className="text-[10px] uppercase text-slate-500 mb-1.5 tracking-wider">
+      <div className="text-xs text-slate-500 mb-1.5 tracking-wider">
         🎤 即時逐字稿
       </div>
       <div

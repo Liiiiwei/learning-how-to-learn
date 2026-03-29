@@ -14,7 +14,7 @@ describe('Board', () => {
     render(<Board cards={[]} onlineCount={0} />)
     expect(screen.getByText('概念')).toBeDefined()
     expect(screen.getByText('案例')).toBeDefined()
-    expect(screen.getByText('Tips')).toBeDefined()
+    expect(screen.getByText('技巧')).toBeDefined()
     expect(screen.getByText('進階')).toBeDefined()
   })
 
