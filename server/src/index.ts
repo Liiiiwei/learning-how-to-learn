@@ -1,3 +1,9 @@
+import dotenv from 'dotenv'
+import { resolve, dirname } from 'path'
+import { fileURLToPath } from 'url'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+dotenv.config({ path: resolve(__dirname, '../../.env') })
 import express from 'express'
 import { createServer } from 'http'
 import { WebSocketServer, WebSocket } from 'ws'
@@ -7,7 +13,7 @@ import { CardGenerator } from './card-generator.js'
 import { handleMessage } from './ws-handler.js'
 import type { ClientMessage, ServerMessage } from './types.js'
 
-const PORT = parseInt(process.env.PORT || '3001', 10)
+const PORT = parseInt(process.env.PORT || '3099', 10)
 const API_KEY = process.env.GEMINI_API_KEY
 
 if (!API_KEY) {
