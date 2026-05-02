@@ -1,36 +1,38 @@
-import type { Card as CardType, Category } from '../types'
-import Card from './Card'
+import type { Card as CardType, Category } from "../types";
+import Card from "./Card";
 
 interface CategorySectionProps {
-  category: Category
-  cards: CardType[]
-  onDeleteCard?: (cardId: string) => void
+  category: Category;
+  cards: CardType[];
+  onDeleteCard?: (cardId: string) => void;
 }
 
-export default function CategorySection({ category, cards, onDeleteCard }: CategorySectionProps) {
+export default function CategorySection({
+  category,
+  cards,
+  onDeleteCard,
+}: CategorySectionProps) {
   return (
-    <div className="mb-3">
-      <div className="flex items-center gap-1.5 mb-1.5 py-1">
+    <div className="mb-4">
+      <div className="flex items-center gap-2 mb-2 py-1">
         <div
-          className="w-2.5 h-2.5 rounded-sm"
+          className="w-2 h-2 rounded-full"
           style={{ backgroundColor: category.color }}
         />
         <span
-          className="text-xs font-bold tracking-wide"
+          className="text-xs font-semibold tracking-wide"
           style={{ color: category.color }}
         >
           {category.label}
         </span>
-        <div className="flex-1 h-px bg-slate-700" />
-        <span className="text-xs text-slate-500">{cards.length}</span>
+        <div className="flex-1 h-px bg-slate-800" />
+        <span className="text-[11px] text-slate-600 tabular-nums">
+          {cards.length}
+        </span>
       </div>
-      {cards.length === 0 ? (
-        <div className="text-center py-3 text-slate-600 text-xs">等待生成中...</div>
-      ) : (
-        cards.map((card) => (
-          <Card key={card.id} card={card} onDelete={onDeleteCard} />
-        ))
-      )}
+      {cards.map((card) => (
+        <Card key={card.id} card={card} onDelete={onDeleteCard} />
+      ))}
     </div>
-  )
+  );
 }

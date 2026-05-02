@@ -1,0 +1,2512 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>拆解即時教學看板：從語音到 AI 卡片的完整旅程</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      :root {
+        --color-accent: #2a7b9b;
+        --color-accent-hover: #1f6280;
+        --color-accent-light: #e4f2f7;
+        --color-accent-muted: #5a9db8;
+      }
+    </style>
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <nav class="nav" id="nav">
+      <div
+        class="progress-bar"
+        id="progress-bar"
+        role="progressbar"
+        aria-valuenow="0"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      ></div>
+      <div class="nav-inner">
+        <span class="nav-title">拆解即時教學看板</span>
+        <div
+          class="nav-dots"
+          id="nav-dots"
+          role="navigation"
+          aria-label="Module navigation"
+        >
+          <button
+            class="nav-dot"
+            data-target="module-1"
+            data-tooltip="這個 App 做了什麼"
+            aria-label="Module 1: 這個 App 做了什麼"
+          ></button>
+          <button
+            class="nav-dot"
+            data-target="module-2"
+            data-tooltip="認識演員們"
+            aria-label="Module 2: 認識演員們"
+          ></button>
+          <button
+            class="nav-dot"
+            data-target="module-3"
+            data-tooltip="即時連線的秘密"
+            aria-label="Module 3: 即時連線的秘密"
+          ></button>
+          <button
+            class="nav-dot"
+            data-target="module-4"
+            data-tooltip="AI 的腦袋"
+            aria-label="Module 4: AI 的腦袋"
+          ></button>
+          <button
+            class="nav-dot"
+            data-target="module-5"
+            data-tooltip="東西壞了怎麼辦"
+            aria-label="Module 5: 東西壞了怎麼辦"
+          ></button>
+        </div>
+      </div>
+    </nav>
+    <main id="main"></main>
+  </body>
+</html>
+<section class="module" id="module-1" style="background: var(--color-bg)">
+  <div class="module-content">
+    <!-- 模組標題 -->
+    <div class="module-header animate-in">
+      <span class="module-number">01</span>
+      <h2 class="module-title">這個 App 做了什麼</h2>
+      <p class="module-subtitle">
+        一場即時演出：老師是表演者，AI 是混音師，學生是觀眾
+      </p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 1: The Big Picture -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-1">
+      <h3 class="screen-heading animate-in">全景總覽</h3>
+
+      <p class="animate-in">
+        想像你正在上課，老師邊講邊按下一個快捷鍵，幾秒後，一張精美的重點卡片就出現在所有學生的螢幕上。這就是即時教學看板。
+      </p>
+
+      <p class="animate-in">
+        就像一場演唱會：老師是台上的歌手，<span
+          class="term"
+          data-definition="Google 開發的大型語言模型，擅長理解和生成文字內容。這個 App 用它來從老師的逐字稿中自動擷取重點。"
+          >Gemini</span
+        >
+        是控制室裡的混音師即時處理聲音，學生則是台下看到燈光特效的觀眾。
+      </p>
+
+      <div class="pattern-cards stagger-children animate-in">
+        <div class="pattern-card animate-in">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-accent-light);
+              color: var(--color-accent);
+            "
+          >
+            🎤
+          </div>
+          <div class="pattern-title">語音辨識</div>
+          <p class="pattern-desc">
+            <span
+              class="term"
+              data-definition="你用來上網的軟體，例如 Chrome、Safari、Firefox。它不只能看網頁，還能使用麥克風、鏡頭等硬體功能。"
+              >瀏覽器</span
+            >即時把老師的話轉成文字
+          </p>
+        </div>
+        <div class="pattern-card animate-in">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-info-light);
+              color: var(--color-info);
+            "
+          >
+            🤖
+          </div>
+          <div class="pattern-title">AI 擷取</div>
+          <p class="pattern-desc">Google Gemini 從逐字稿中抽出重點</p>
+        </div>
+        <div class="pattern-card animate-in">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-success-light);
+              color: var(--color-success);
+            "
+          >
+            📡
+          </div>
+          <div class="pattern-title">即時同步</div>
+          <p class="pattern-desc">
+            <span
+              class="term"
+              data-definition="一種讓瀏覽器和伺服器保持「持久連線」的技術。不像一般網頁請求是一問一答，WebSocket 讓雙方可以隨時互傳訊息，就像打電話一樣。"
+              >WebSocket</span
+            >
+            讓所有人同時看到新卡片
+          </p>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        三個能力串在一起，就構成了這個 App 的核心：老師說的話，經過 AI
+        處理，變成所有人螢幕上的卡片。整個過程只要幾秒鐘。
+      </p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 2: The User Journey (Step Cards) -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-2">
+      <h3 class="screen-heading animate-in">使用者旅程：從開課到看見卡片</h3>
+
+      <p class="animate-in">
+        整個流程只有六步，從老師開房間到學生看到卡片，中間全部自動完成。
+      </p>
+
+      <div class="step-cards stagger-children animate-in">
+        <div class="step-card animate-in">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>老師開一個房間</strong>
+            <p>輸入課程名稱，系統自動產生一個專屬連結</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>學生用連結加入同一個房間</strong>
+            <p>點開連結就能進入，不需要帳號密碼</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>老師開始上課，瀏覽器持續辨識語音</strong>
+            <p>瀏覽器的語音辨識功能會即時把老師說的話轉成文字</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>老師按下 ⌘1~⌘4，觸發 AI 生成卡片</strong>
+            <p>不同的快捷鍵對應不同類型的卡片（概念、步驟、比較等）</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong
+              ><span
+                class="term"
+                data-definition="一台全天候運作的電腦，負責接收、處理、轉發資料。你看不到它，但它是所有人之間的中繼站。"
+                >伺服器</span
+              >收到文字，送給 Google Gemini</strong
+            >
+            <p>
+              伺服器把逐字稿和指令打包，透過
+              <span
+                class="term"
+                data-definition="應用程式介面（Application Programming Interface）。簡單說就是程式之間溝通的窗口，像餐廳的點餐櫃台一樣。"
+                >API</span
+              >
+              送給 AI
+            </p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <strong
+              >Gemini 回傳<span
+                class="term"
+                data-definition="資料按照固定格式排列好，例如標題在一個欄位、內容在另一個欄位。程式才知道哪段文字該放在哪裡。"
+                >結構化</span
+              >卡片，即時推送給所有人</strong
+            >
+            <p>AI 回傳的卡片帶有標題和摘要，立刻出現在每位學生的螢幕上</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 3: Data Flow Animation -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-3">
+      <h3 class="screen-heading animate-in">資料流動動畫</h3>
+
+      <p class="animate-in">
+        按下「下一步」，看看一張卡片從誕生到出現在學生螢幕上，經歷了哪些站點。
+      </p>
+
+      <div
+        class="flow-animation animate-in"
+        id="flow-module1"
+        data-steps='[
+    {"highlight":"flow-actor-1","label":"老師說話，瀏覽器的 Web Speech API 把語音變成文字"},
+    {"highlight":"flow-actor-1","label":"老師按下 ⌘1（概念），觸發卡片生成"},
+    {"packet":true,"from":"actor-1","to":"actor-2","label":"瀏覽器透過 WebSocket 把逐字稿送到伺服器"},
+    {"highlight":"flow-actor-2","label":"伺服器收到訊息，準備呼叫 AI"},
+    {"packet":true,"from":"actor-2","to":"actor-3","label":"伺服器把逐字稿和提示詞送給 Gemini API"},
+    {"highlight":"flow-actor-3","label":"Gemini 分析內容，產生標題和摘要"},
+    {"packet":true,"from":"actor-3","to":"actor-2","label":"Gemini 回傳 JSON 格式的卡片資料"},
+    {"packet":true,"from":"actor-2","to":"actor-4","label":"伺服器把新卡片即時推送給所有學生"},
+    {"highlight":"flow-actor-4","label":"學生的看板上出現新卡片，帶有淡入動畫"}
+  ]'
+      >
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1">
+            <div class="flow-actor-icon">🎤</div>
+            <span>瀏覽器<br />Browser</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-2">
+            <div class="flow-actor-icon">🖥️</div>
+            <span>伺服器<br />Server</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-3">
+            <div class="flow-actor-icon">🤖</div>
+            <span>Gemini AI</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-4">
+            <div class="flow-actor-icon">👁️</div>
+            <span>學生端<br />Students</span>
+          </div>
+        </div>
+        <div class="flow-packet"></div>
+        <div class="flow-step-label">按「下一步」開始</div>
+        <div class="flow-controls">
+          <button class="btn btn-primary flow-next-btn">下一步</button>
+          <button class="btn flow-reset-btn">重來</button>
+          <span class="flow-progress">Step 0 / 9</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 4: Callout + Quiz -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-4">
+      <h3 class="screen-heading animate-in">關鍵觀念與小測驗</h3>
+
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content">
+          <span class="callout-title">關鍵觀念：前端 vs 後端</span>
+          <p>
+            這個 App 有兩個部分同時運作：「<span
+              class="term"
+              data-definition="使用者在瀏覽器裡直接看到、可以互動的畫面部分。包括按鈕、卡片、動畫等所有視覺元素。"
+              >前端</span
+            >」是你在瀏覽器裡看到的畫面（<span
+              class="term"
+              data-definition="由 Meta（Facebook）開發的前端框架，用來建構互動式網頁介面。它把畫面拆成一個個可重複使用的「元件」。"
+              >React</span
+            >），「<span
+              class="term"
+              data-definition="使用者看不見的伺服器端程式。負責處理資料、與 AI 溝通、管理房間連線等幕後邏輯。"
+              >後端</span
+            >」是一台看不見的伺服器在背後處理邏輯（<span
+              class="term"
+              data-definition="讓 JavaScript 可以在伺服器上執行的平台。原本 JavaScript 只能在瀏覽器裡跑，有了 Node.js 就能拿來寫後端程式。"
+              >Node.js</span
+            >）。就像演唱會裡，舞台上的表演是前端，控制室裡的混音師是後端。
+          </p>
+        </div>
+      </div>
+
+      <!-- 測驗 -->
+      <div class="quiz-container animate-in" id="quiz-module1">
+        <h4
+          style="
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-6);
+          "
+        >
+          確認你理解了 🎯
+        </h4>
+
+        <!-- Q1 -->
+        <div
+          class="quiz-question-block"
+          data-correct="C"
+          data-explanation-right="沒錯！訊息先透過 WebSocket 送到伺服器，再由伺服器轉給 Gemini。"
+          data-explanation-wrong="想一下資料的流向：老師的瀏覽器 → 伺服器 → Gemini → 伺服器 → 所有人。第一站一定是伺服器。"
+        >
+          <div class="quiz-question">
+            Q1：老師按下 ⌘2 之後，第一個收到訊息的是誰？
+          </div>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 學生的瀏覽器
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> Google Gemini
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 伺服器
+            </button>
+            <button
+              class="quiz-option"
+              data-value="D"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 老師自己的看板
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="對！語音辨識只影響「輸入」，看板顯示、WebSocket 連線、已有的卡片都不受影響。"
+          data-explanation-wrong="麥克風壞了只影響語音輸入這一環。想想看：卡片顯示、房間連線這些功能需要麥克風嗎？"
+        >
+          <div class="quiz-question">
+            Q2：如果老師的麥克風壞了，哪些功能還能正常運作？
+          </div>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 什麼都不能用了
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span>
+              可以看板面，但無法生成新卡片
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> AI 會自動生成卡片
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="正是如此！一般的 HTTP 請求是「你問我答」模式，學生必須一直問伺服器有沒有新卡片。WebSocket 建立持久連線，伺服器可以主動推送。"
+          data-explanation-wrong="關鍵在於「誰能先開口」。一般的網頁請求只能由瀏覽器發起，伺服器不能主動說話。但教學看板需要伺服器在有新卡片時「主動」通知所有學生。"
+        >
+          <div class="quiz-question">
+            Q3：為什麼需要 WebSocket 而不用一般的網頁請求？
+          </div>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> WebSocket 比較安全
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span>
+              一般請求無法讓伺服器主動推送資料給學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> WebSocket 速度比較快
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div style="margin-top: var(--space-6)">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">
+            檢查答案
+          </button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">
+            重新作答
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-2" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <div class="module-header animate-in">
+      <span class="module-number">02</span>
+      <h2 class="module-title">認識演員們</h2>
+      <p class="module-subtitle">
+        每個檔案就像劇組成員 — 導演分配場景、演員負責演出、場務處理幕後技術。
+      </p>
+    </div>
+
+    <!-- ────────────── Screen 1: The Project Map ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">專案地圖</h3>
+      <p>
+        整個專案的檔案結構就像一份劇組名單。每個檔案都有自己的職責，互不干擾。
+      </p>
+
+      <div class="file-tree stagger-children">
+        <div
+          class="ft-folder animate-in"
+          style="--stagger-index: 0; margin-left: 0"
+        >
+          <span class="ft-name">client/src/</span>
+          <div class="ft-children">
+            <div class="ft-folder animate-in" style="--stagger-index: 1">
+              <span class="ft-name">components/</span>
+              <span class="ft-desc">— 可重複使用的 UI 積木</span>
+              <div class="ft-children">
+                <div class="ft-file animate-in" style="--stagger-index: 2">
+                  <span class="ft-name">Board.tsx</span>
+                  <span class="ft-desc">— 主看板（顯示所有卡片）</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 3">
+                  <span class="ft-name">Card.tsx</span>
+                  <span class="ft-desc">— 單張卡片</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 4">
+                  <span class="ft-name">CategorySection.tsx</span>
+                  <span class="ft-desc">— 分類區塊</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 5">
+                  <span class="ft-name">ControlPanel.tsx</span>
+                  <span class="ft-desc">— 教師控制台</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 6">
+                  <span class="ft-name">TranscriptDisplay.tsx</span>
+                  <span class="ft-desc">— 即時逐字稿</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 7">
+                  <span class="ft-name">TriggerButtons.tsx</span>
+                  <span class="ft-desc">— 生成按鈕</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ft-folder animate-in" style="--stagger-index: 8">
+              <span class="ft-name">hooks/</span>
+              <span class="ft-desc">— 幕後技術人員</span>
+              <div class="ft-children">
+                <div class="ft-file animate-in" style="--stagger-index: 9">
+                  <span class="ft-name">useSpeechRecognition.ts</span>
+                  <span class="ft-desc">— 語音辨識</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 10">
+                  <span class="ft-name">useWebSocket.ts</span>
+                  <span class="ft-desc">— 即時連線</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 11">
+                  <span class="ft-name">useKeyboardShortcut.ts</span>
+                  <span class="ft-desc">— 快捷鍵偵測</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ft-folder animate-in" style="--stagger-index: 12">
+              <span class="ft-name">pages/</span>
+              <span class="ft-desc">— 兩個主要頁面</span>
+              <div class="ft-children">
+                <div class="ft-file animate-in" style="--stagger-index: 13">
+                  <span class="ft-name">ControlPage.tsx</span>
+                  <span class="ft-desc">— 教師端</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 14">
+                  <span class="ft-name">BoardPage.tsx</span>
+                  <span class="ft-desc">— 學生端</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ft-file animate-in" style="--stagger-index: 15">
+              <span class="ft-name">App.tsx</span>
+              <span class="ft-desc"
+                >— 導演（<span
+                  class="term"
+                  data-definition="路由就是網址對應到頁面的規則。例如 /control 顯示教師端、/board 顯示學生端。App.tsx 負責定義這些規則。"
+                  >路由</span
+                >分配）</span
+              >
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 16">
+              <span class="ft-name">types.ts</span>
+              <span class="ft-desc"
+                >— 共用劇本（<span
+                  class="term"
+                  data-definition="型別定義就是告訴程式「這個東西長什麼樣子」。例如一張卡片有標題、內容、分類 — 型別就是這份規格書。"
+                  >型別</span
+                >定義）</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="ft-folder animate-in"
+          style="--stagger-index: 17; margin-left: 0"
+        >
+          <span class="ft-name">server/src/</span>
+          <div class="ft-children">
+            <div class="ft-file animate-in" style="--stagger-index: 18">
+              <span class="ft-name">index.ts</span>
+              <span class="ft-desc">— 伺服器入口</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 19">
+              <span class="ft-name">ws-handler.ts</span>
+              <span class="ft-desc">— WebSocket 訊息處理</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 20">
+              <span class="ft-name">room-manager.ts</span>
+              <span class="ft-desc">— 房間管理</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 21">
+              <span class="ft-name">card-generator.ts</span>
+              <span class="ft-desc">— AI 卡片生成</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 22">
+              <span class="ft-name">types.ts</span>
+              <span class="ft-desc">— 伺服器端型別</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">🎬</span>
+        <div class="callout-content">
+          <span class="callout-title">劇組比喻</span>
+          <p>
+            App.tsx 是導演，決定誰上場；<span
+              class="term"
+              data-definition="元件是一塊可重複使用的 UI 積木。例如 Card.tsx 就是一個元件 — 你可以在不同地方放很多張卡片，但它們都用同一個模板。"
+              >元件</span
+            >是演員，負責畫面呈現；hooks 是場務，在幕後處理技術工作。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 2: The Four Categories ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">四大分類</h3>
+      <p>這個 App 把 AI 生成的卡片分成四個類別，每個類別有自己的顏色和圖示。</p>
+
+      <div class="pattern-cards stagger-children">
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 0; border-top-color: #6366f1"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(99, 102, 241, 0.12); color: #6366f1"
+          >
+            💡
+          </div>
+          <div class="pattern-title">概念 concept</div>
+          <p class="pattern-desc">核心觀念解釋</p>
+        </div>
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 1; border-top-color: #f59e0b"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(245, 158, 11, 0.12); color: #f59e0b"
+          >
+            📖
+          </div>
+          <div class="pattern-title">案例 example</div>
+          <p class="pattern-desc">實際範例說明</p>
+        </div>
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 2; border-top-color: #10b981"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(16, 185, 129, 0.12); color: #10b981"
+          >
+            🔧
+          </div>
+          <div class="pattern-title">技巧 tips</div>
+          <p class="pattern-desc">實用小訣竅</p>
+        </div>
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 3; border-top-color: #ef4444"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(239, 68, 68, 0.12); color: #ef4444"
+          >
+            🚀
+          </div>
+          <div class="pattern-title">進階 advanced</div>
+          <p class="pattern-desc">深入延伸內容</p>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">client/src/types.ts</span>
+          <pre><code><span class="code-line"><span class="code-keyword">export</span> <span class="code-keyword">const</span> <span class="code-property">DEFAULT_CATEGORIES</span>: <span class="code-tag">Category</span>[] = [</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;concept&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;概念&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#6366f1&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;💡&quot;</span> },</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;example&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;案例&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#f59e0b&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;📖&quot;</span> },</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;tips&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;技巧&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#10b981&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;🔧&quot;</span> },</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;advanced&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;進階&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#ef4444&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;🚀&quot;</span> },</span>
+<span class="code-line">]</span></code></pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">建立一個固定的分類清單，每個分類都有...</div>
+            <div class="tl">ID（程式用的代號）、顯示名稱、顏色、和圖示</div>
+            <div class="tl">
+              這個清單在前端和後端都會用到 — 是整個 App 的「共用字典」
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">📝</span>
+        <div class="callout-content">
+          <span class="callout-title">術語筆記</span>
+          <p>
+            <span
+              class="term"
+              data-definition='陣列是一種有序的資料集合，用中括號 [] 包起來。例如 ["蘋果", "香蕉", "橘子"] 就是一個有三個元素的陣列。'
+              >陣列</span
+            >是有順序的清單，<span
+              class="term"
+              data-definition='物件是一組「名稱：值」的配對，用大括號 {} 包起來。例如 { id: "concept", label: "概念" } 就是一個物件。'
+              >物件</span
+            >是一包屬性的組合。<span
+              class="term"
+              data-definition="export 是把東西「公開」給其他檔案使用的關鍵字。沒有 export 的東西只能在自己的檔案裡用。"
+              >export</span
+            >
+            表示把這個清單公開給其他檔案使用。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 3: Two Worlds ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">兩個世界 — 教師端 vs 學生端</h3>
+      <p>同一個 App，兩種完全不同的體驗。</p>
+
+      <div class="icon-rows stagger-children">
+        <div class="icon-row animate-in" style="--stagger-index: 0">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(217, 79, 48, 0.12);
+              color: var(--color-actor-1);
+            "
+          >
+            🎛️
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-1)"
+              >ControlPage 教師端</strong
+            >
+            <p>
+              可以看到即時逐字稿，有 4 個分類按鈕可以觸發 AI。可以刪除卡片、匯出
+              Markdown。同時顯示控制台 + 看板。
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 1">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(42, 123, 155, 0.12);
+              color: var(--color-actor-2);
+            "
+          >
+            📺
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-2)"
+              >BoardPage 學生端</strong
+            >
+            <p>
+              只能看到卡片看板，不能觸發生成或刪除。用房間連結加入，純觀看模式。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title">這就是「關注點分離」</span>
+          <p>
+            教師端和學生端看到的畫面不同，但它們共用同一個 Board
+            <span
+              class="term"
+              data-definition="元件是一塊可重複使用的 UI 積木。例如 Card.tsx 就是一個元件 — 你可以在不同地方放很多張卡片，但它們都用同一個模板。"
+              >元件</span
+            >。差別只在於教師端多傳了一個 onDeleteCard
+            <span
+              class="term"
+              data-definition="回呼函式是你交給別人的一段程式碼，等到某件事發生時才執行。例如「當使用者按下刪除按鈕時，執行這個函式」。"
+              >回呼函式</span
+            >。這種做法叫做「<span
+              class="term"
+              data-definition="關注點分離是一種設計原則 — 每個模組只負責自己的事。教師端管控制邏輯，學生端管顯示，互不干擾。"
+              >關注點分離</span
+            >」— 每個頁面只處理自己需要的邏輯。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 4: The Three Hooks ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">三個幕後功臣</h3>
+      <p>
+        Hooks 是 React 的「工具箱」。這個 App 有三個自訂
+        hook，各自負責一項幕後工作。
+      </p>
+
+      <div class="icon-rows stagger-children">
+        <div class="icon-row animate-in" style="--stagger-index: 0">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(123, 109, 170, 0.12);
+              color: var(--color-actor-3);
+            "
+          >
+            🎤
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-3)"
+              >useSpeechRecognition</strong
+            >
+            <p>
+              把瀏覽器的語音辨識 API 包裝成好用的工具。持續收聽、自動重啟、維護
+              60 秒的文字<span
+                class="term"
+                data-definition="緩衝區是暫時存放資料的地方。這裡的緩衝區會持續收集語音辨識的文字，但只保留最近 60 秒的內容。"
+                >緩衝區</span
+              >。
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 1">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(42, 123, 155, 0.12);
+              color: var(--color-actor-2);
+            "
+          >
+            🔌
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-2)">useWebSocket</strong>
+            <p>
+              管理與伺服器的即時連線。偵測連線狀態、自動解析訊息、提供 send
+              <span
+                class="term"
+                data-definition="函式是一段有名字的程式碼，可以被重複呼叫。就像食譜 — 你寫一次，之後隨時可以「執行」它。"
+                >函式</span
+              >。
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 2">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(217, 79, 48, 0.12);
+              color: var(--color-actor-1);
+            "
+          >
+            ⌨️
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-1)"
+              >useKeyboardShortcut</strong
+            >
+            <p>偵測 ⌘1~⌘4 快捷鍵，對應到四個分類。按下後觸發卡片生成。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">useSpeechRecognition.ts</span>
+          <pre><code><span class="code-line"><span class="code-keyword">export</span> <span class="code-keyword">function</span> <span class="code-function">getTranscriptBuffer</span>(</span>
+<span class="code-line">  <span class="code-property">buffer</span>: <span class="code-tag">TranscriptEntry</span>[],</span>
+<span class="code-line">  <span class="code-property">windowMs</span> = <span class="code-number">60_000</span></span>
+<span class="code-line">): <span class="code-tag">string</span> {</span>
+<span class="code-line">  <span class="code-keyword">const</span> <span class="code-property">cutoff</span> = <span class="code-function">Date.now</span>() - <span class="code-property">windowMs</span></span>
+<span class="code-line">  <span class="code-keyword">return</span> <span class="code-property">buffer</span></span>
+<span class="code-line">    .<span class="code-function"><span class="term" data-definition="過濾是從一堆資料中篩選出符合條件的項目。就像用篩子把太大或太小的東西過濾掉，只留下你要的。">filter</span></span>((<span class="code-property">e</span>) <span class="code-operator">=&gt;</span> <span class="code-property">e</span>.<span class="code-property">timestamp</span> &gt;= <span class="code-property">cutoff</span>)</span>
+<span class="code-line">    .<span class="code-function">map</span>((<span class="code-property">e</span>) <span class="code-operator">=&gt;</span> <span class="code-property">e</span>.<span class="code-property">text</span>)</span>
+<span class="code-line">    .<span class="code-function">join</span>(<span class="code-string">&quot;&quot;</span>)</span>
+<span class="code-line">}</span></code></pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">這個函式從緩衝區中取出最近 60 秒的文字</div>
+            <div class="tl">先計算「60 秒前」的時間點</div>
+            <div class="tl">過濾掉太舊的文字，只留下最近的</div>
+            <div class="tl">把留下來的文字串接成一段完整的逐字稿</div>
+            <div class="tl">這段文字就是按下按鈕時送給 AI 的內容</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 5: Quiz ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">隨堂測驗</h3>
+
+      <div class="quiz-container" id="quiz-module2">
+        <div
+          class="quiz-question-block"
+          data-correct="b"
+          data-explanation-right="沒錯！DEFAULT_CATEGORIES 定義在 types.ts 裡，前端和後端都從這裡讀取。改這一個地方，整個 App 的分類就會更新。"
+          data-explanation-wrong="分類的定義在 types.ts 的 DEFAULT_CATEGORIES 陣列裡。這是一個「共用字典」，前後端都引用它。改一處，全部更新。"
+        >
+          <p class="quiz-question">
+            Q1: 你想讓 AI 生成的卡片多一個「練習題」分類。你需要改哪個檔案？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="a"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> App.tsx
+            </button>
+            <button
+              class="quiz-option"
+              data-value="b"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> types.ts
+            </button>
+            <button
+              class="quiz-option"
+              data-value="c"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> card-generator.ts
+            </button>
+            <button
+              class="quiz-option"
+              data-value="d"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> Board.tsx
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div
+          class="quiz-question-block"
+          data-correct="c"
+          data-explanation-right="答對了！同一個 Card 元件，只要沒收到 onDelete 回呼函式，就不會顯示刪除按鈕。這就是 props 控制行為的威力。"
+          data-explanation-wrong="其實教師端和學生端用的是同一個 Card 元件。差別在於 props — 教師端多傳了一個 onDeleteCard 函式，學生端沒有，所以按鈕就不顯示。"
+        >
+          <p class="quiz-question">
+            Q2: 學生端看不到刪除按鈕，這是怎麼做到的？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="a"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 學生端用了不同的 Card 元件
+            </button>
+            <button
+              class="quiz-option"
+              data-value="b"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span>
+              伺服器不會把刪除按鈕的資料送給學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="c"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 教師端傳了
+              onDeleteCard，學生端沒傳
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div
+          class="quiz-question-block"
+          data-correct="b"
+          data-explanation-right="正確！60 秒的滾動視窗確保送給 AI 的文字是「當下正在討論的主題」，而不是 10 分鐘前的開場白。"
+          data-explanation-wrong="想一下：如果你把整堂課的逐字稿都送給 AI，它怎麼知道你現在要擷取哪個部分的重點？60 秒的窗口讓 AI 聚焦在最近的話題。"
+        >
+          <p class="quiz-question">
+            Q3: 為什麼語音辨識只保留最近 60 秒的文字？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="a"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 瀏覽器記憶體不夠
+            </button>
+            <button
+              class="quiz-option"
+              data-value="b"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 超過 60
+              秒的內容跟當前話題通常無關
+            </button>
+            <button
+              class="quiz-option"
+              data-value="c"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> AI 只能處理 60 秒的文字
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-module2')">
+          檢查答案
+        </button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module2')">
+          重新作答
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-3" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">03</span>
+      <h2 class="module-title">即時連線的秘密</h2>
+      <p class="module-subtitle">
+        對講機網路 — 伺服器隨時都能主動推送新卡片給每位學生。
+      </p>
+    </header>
+
+    <!-- ═══════════════ Screen 1: HTTP vs WebSocket ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">HTTP vs WebSocket</h3>
+
+      <p class="animate-in">
+        一般的網頁就像寄信 — 你發出請求，等對方回信。但教學看板需要的是即時對講
+        — 伺服器隨時都能主動推送新卡片給學生。
+      </p>
+
+      <div class="pattern-cards stagger-children">
+        <div class="pattern-card animate-in" style="--stagger-index: 0">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-error-light);
+              color: var(--color-error);
+            "
+          >
+            📮
+          </div>
+          <div class="pattern-title">
+            <span
+              class="term"
+              data-definition="HyperText Transfer Protocol — 瀏覽器和伺服器之間最基本的溝通方式。每次請求都是獨立的，伺服器回應後就結束。"
+              >HTTP</span
+            >
+            請求
+          </div>
+          <p class="pattern-desc">瀏覽器發問，伺服器回答</p>
+          <p class="pattern-desc">
+            每次都要重新建立<span
+              class="term"
+              data-definition="瀏覽器和伺服器之間建立的通訊通道。HTTP 每次請求都要重新建立，WebSocket 則保持開啟。"
+              >連線</span
+            >
+          </p>
+          <p class="pattern-desc">伺服器不能主動說話</p>
+          <p class="pattern-desc">像寄信：寄出後只能等回信</p>
+        </div>
+        <div class="pattern-card animate-in" style="--stagger-index: 1">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-success-light);
+              color: var(--color-success);
+            "
+          >
+            📡
+          </div>
+          <div class="pattern-title">
+            <span
+              class="term"
+              data-definition="一種讓瀏覽器和伺服器保持長期連線的通訊協定。雙方隨時都能互傳訊息，不需要每次重新建立連線。就像對講機頻道。"
+              >WebSocket</span
+            >
+          </div>
+          <p class="pattern-desc">雙方隨時都能說話</p>
+          <p class="pattern-desc">連線建立後一直保持開啟</p>
+          <p class="pattern-desc">伺服器可以主動推送</p>
+          <p class="pattern-desc">像對講機：按一下就能說話</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 2: The Message Protocol ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">訊息通訊協定</h3>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/types.ts</span>
+          <pre>export <span class="term" data-definition="type 是 TypeScript 用來定義資料形狀的關鍵字。它告訴程式：「這個東西長這樣」，幫助開發者避免傳錯資料。">type</span> ClientMessage =
+  | { type: 'create-room'; roomName: <span class="term" data-definition="string 是「字串」型別，代表一段文字。例如房間名稱、學生的逐字稿、卡片 ID 都是 string。">string</span> }
+  | { type: 'join-room'; roomId: string }
+  | { type: 'generate-card'; roomId: string;
+      transcript: string; category: CategoryId }
+  | { type: 'delete-card'; roomId: string;
+      cardId: string }
+  | { type: 'export-cards'; roomId: string }</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">定義瀏覽器可以送給伺服器的訊息種類</div>
+            <div class="tl">建立新房間：帶上課程名稱</div>
+            <div class="tl">加入房間：帶上房間 ID</div>
+            <div class="tl">生成卡片：帶上房間 ID、逐字稿、和分類</div>
+            <div class="tl">刪除卡片：帶上房間和卡片的 ID</div>
+            <div class="tl">匯出卡片：帶上房間 ID</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        這就像一本「通訊規範手冊」—
+        雙方事先約定好訊息的格式，就不會聽不懂對方在說什麼。
+      </p>
+
+      <p class="animate-in">
+        <span
+          class="term"
+          data-definition="型別（Type）是程式用來描述資料長什麼樣子的標籤。就像表格的欄位名稱，告訴你每格應該填什麼。"
+          >型別</span
+        >就是程式世界裡的「表格欄位」—
+        規定每筆資料該有哪些欄位、每個欄位該填什麼格式。
+      </p>
+    </div>
+
+    <!-- ═══════════════ Screen 3: Group Chat — Room Creation Flow ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">房間建立流程</h3>
+
+      <div class="chat-window animate-in" id="chat-module3">
+        <div class="chat-messages">
+          <div
+            class="chat-message"
+            data-msg="0"
+            data-sender="teacher"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-1)">
+              T
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-1)"
+                >Teacher</span
+              >
+              <p>我要建立一個房間，名稱是「React 入門」</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="1"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>收到！房間 ID 是 react-入門，已建立完成</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="2"
+            data-sender="teacher"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-1)">
+              T
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-1)"
+                >Teacher</span
+              >
+              <p>好，我開始上課了。把學生連結複製給大家</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="3"
+            data-sender="student"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-3)">
+              學
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-3)"
+                >Student</span
+              >
+              <p>我用連結加入房間 react-入門</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="4"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>歡迎！這是房間裡現有的 0 張卡片。目前 2 人在線</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="5"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>（廣播給所有人）線上人數更新：2 人</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="6"
+            data-sender="teacher"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-1)">
+              T
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-1)"
+                >Teacher</span
+              >
+              <p>按下 ⌘1，請幫我從逐字稿生成一張概念卡片</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="7"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>（廣播）卡片生成中...</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="8"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>（廣播）新卡片來了！「什麼是 Props」— 傳遞資料的方式</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-typing" id="chat-module3-typing" style="display: none">
+          <div
+            class="chat-avatar"
+            id="chat-module3-typing-avatar"
+            style="background: var(--color-actor-2)"
+          >
+            S
+          </div>
+          <div class="chat-typing-dots">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <div class="chat-controls">
+          <button class="chat-next-btn">下一則</button>
+          <button class="chat-all-btn">播放全部</button>
+          <button class="chat-reset-btn">重來</button>
+          <span class="chat-progress">0 / 9 messages</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 4: Room Manager Code ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">Room Manager — 建立房間</h3>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/room-manager.ts</span>
+          <pre>createRoom(name: string): Room {
+  const id = (name.trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    || <span class="term" data-definition="UUID（Universally Unique Identifier）是一串隨機產生的 ID，幾乎不可能重複。當房間名稱是空的時候，就用 UUID 當作備用 ID。">uuidv4</span>().slice(0, 8))
+    .slice(0, 100)
+  const existing = this.rooms.get(id)
+  if (existing) return existing
+  const room: Room = {
+    id,
+    name,
+    cards: [],
+    connections: new <span class="term" data-definition="Set 是一種不允許重複元素的集合。用 Set 來追蹤房間裡的連線，確保同一個連線不會被記錄兩次。">Set</span>()
+  }
+  this.rooms.<span class="term" data-definition="Map 是一種「鍵值對」的資料結構，用一個 key 對應一個 value。這裡用房間 ID 當 key，房間物件當 value，方便快速查找。">set</span>(id, room)
+  return room
+}</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">建立新房間的方法，接收房間名稱</div>
+            <div class="tl">
+              把名稱轉成 URL 友善的 ID（小寫、空格變成連字號、限制 100 字）
+            </div>
+            <div class="tl">檢查這個 ID 的房間是否已經存在</div>
+            <div class="tl">如果已存在，直接回傳那個房間（不會重複建立）</div>
+            <div class="tl">
+              如果不存在，建立一個新房間：有
+              ID、名稱、空的卡片清單、和連線追蹤器
+            </div>
+            <div class="tl">把新房間存進房間清單，然後回傳</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        名稱轉換成 ID 的過程叫做
+        <span
+          class="term"
+          data-definition="Slug 是一種把文字轉成 URL 友善格式的方式：去掉特殊字元、轉小寫、空格換成連字號。例如「React 入門」變成「react-入門」。"
+          >slug</span
+        >
+        轉換 — 讓人類看得懂的名稱，也能安全地放進網址裡。
+      </p>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title"
+            ><span
+              class="term"
+              data-definition="冪等（Idempotent）指的是：做一次和做十次結果一樣。例如 createRoom 先檢查是否已存在，所以重複呼叫不會建出第二個房間。這是後端設計裡非常重要的概念。"
+              >冪等</span
+            >操作</span
+          >
+          <p>
+            同一個老師重新整理頁面、重新連線，不會建出第二個房間 — 因為
+            createRoom
+            先檢查是否已存在。這種「做一次和做十次結果一樣」的設計叫做「冪等」，是後端開發裡非常重要的概念。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 5: Quiz ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">隨堂測驗</h3>
+
+      <div class="quiz-container animate-in" id="quiz-module3">
+        <!-- Q1 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="正確！broadcast 函式只會發送給同一個房間的連線。每個房間是獨立的頻道。"
+          data-explanation-wrong="想一下 broadcast 的邏輯：它會查詢房間的 connections（連線清單），只發送給名單上的人。不同房間的人不在同一份名單裡。"
+        >
+          <p class="quiz-question">
+            如果有 3 個房間各有 10 個學生，當 A
+            房間的老師生成一張新卡片，誰會收到？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 所有 30 個學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 只有 A 房間的 10 個學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 只有 A 房間的老師
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="沒錯！createRoom 把名稱轉成小寫、空格換成連字號。所以「React 入門」變成「react-入門」，這讓 ID 可以直接用在 URL 裡。"
+          data-explanation-wrong="看一下 slug 轉換邏輯：name.trim().toLowerCase().replace(/\s+/g, '-')。先去掉頭尾空格，再全部小寫，最後把空格換成連字號。"
+        >
+          <p class="quiz-question">
+            老師把課程命名為 React 入門，房間 ID 會是什麼？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> React 入門
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> react-入門
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 一串隨機數字
+            </button>
+            <button
+              class="quiz-option"
+              data-value="D"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> react_入門
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="對！伺服器靠 ws.on close 事件來清除連線。如果這個事件沒正確觸發（例如網路斷線而非正常關閉），人數就不會更新。"
+          data-explanation-wrong="關鍵在於伺服器的 close 事件處理。當連線斷開時，伺服器要執行 removeConnection 並廣播新的人數。如果這個流程有問題，人數就會卡住。"
+        >
+          <p class="quiz-question">
+            學生關閉瀏覽器後，其他人的線上人數沒有減少。最可能的原因是什麼？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> WebSocket 有延遲
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 伺服器沒有偵測到 close
+              事件
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 學生端沒有顯示人數
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">
+          檢查答案
+        </button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">
+          重新作答
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-4" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">04</span>
+      <h2 class="module-title">AI 的腦袋</h2>
+      <p class="module-subtitle">
+        聯合國的翻譯官 — 老師自由發言，AI
+        像翻譯官一樣聽完長篇演說，產出簡潔的摘要卡片。翻譯官有嚴格規範：標題不超過
+        15 字，摘要不超過 50 字。
+      </p>
+    </header>
+
+    <!-- ═══════════════ Screen 1: Speech to Text ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">語音變文字</h3>
+
+      <p class="animate-in">
+        在 AI 能分析內容之前，得先有文字。瀏覽器內建的
+        <span
+          class="term"
+          data-definition="Web Speech API 是瀏覽器內建的語音辨識功能。不需要安裝任何東西，Chrome 就能直接把你說的話即時轉成文字。"
+          >Web Speech API</span
+        >
+        就像一位速記員，把老師說的每一句話即時轉成文字。
+      </p>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label"
+            >client/src/hooks/useSpeechRecognition.ts</span
+          >
+          <pre>
+const recognition = new webkitSpeechRecognition()
+recognition.continuous = true
+recognition.interimResults = true
+recognition.lang = 'zh-TW'</pre
+          >
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">
+              建立一個<span
+                class="term"
+                data-definition="語音辨識（Speech Recognition）是把人說的話自動轉成文字的技術。瀏覽器內建這個功能，不需要額外安裝。"
+                >語音辨識</span
+              >器
+            </div>
+            <div class="tl">設定為持續收聽模式（不會說完一句就停）</div>
+            <div class="tl">
+              開啟<span
+                class="term"
+                data-definition="即時結果（Interim Results）指的是語音辨識還沒 100% 確認的中間結果。開啟後，使用者邊說就能邊看到文字出現，不用等整句說完。"
+                >即時結果</span
+              >（邊說邊顯示，不用等說完）
+            </div>
+            <div class="tl">設定語言為繁體中文</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        辨識出來的文字不會直接送給 AI，而是先存進一個 60
+        秒的緩衝區。老師按下按鈕時，才把緩衝區裡的文字一次送出。
+      </p>
+
+      <div class="step-cards stagger-children animate-in">
+        <div class="step-card animate-in" style="--stagger-index: 0">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>老師開始上課</strong>
+            <p>語音辨識持續運作，即時把話語轉成文字</p>
+          </div>
+        </div>
+        <div class="step-card animate-in" style="--stagger-index: 1">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>文字存進「緩衝區」</strong>
+            <p>
+              每段確認的文字都附上<span
+                class="term"
+                data-definition="時間戳（Timestamp）是一筆資料被記錄的確切時間。有了時間戳，程式才知道哪些文字是最近 60 秒內說的。"
+                >時間戳</span
+              >，記錄是什麼時候說的
+            </p>
+          </div>
+        </div>
+        <div class="step-card animate-in" style="--stagger-index: 2">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>緩衝區像一條輸送帶</strong>
+            <p>只保留最近 60 秒的文字，超過的自動丟棄</p>
+          </div>
+        </div>
+        <div class="step-card animate-in" style="--stagger-index: 3">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>老師按下按鈕</strong>
+            <p>取出緩衝區的所有文字，一次送給 AI 分析</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 2: The Prompt Engineering ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">提示詞工程</h3>
+
+      <p class="animate-in">
+        文字送到伺服器後，要先組裝成一段「提示詞」才能送給 AI。提示詞就是我們給
+        AI 的指令 — 告訴它該扮演什麼角色、遵守什麼規則。
+      </p>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/card-generator.ts</span>
+          <pre>const systemPrompt = `你是一位教學助理，負責從課堂逐字稿中擷取重點，製作成簡潔的教學卡片。
+
+規則：
+- title：15 字以內的重點標題
+- summary：50 字以內的簡要說明
+- category：從 concept | example | tips | advanced 中選擇${categoryInstruction}
+
+只輸出純 <span class="term" data-definition="JSON（JavaScript Object Notation）是一種資料格式，用大括號 {} 包住，裡面是「名稱：值」的配對。程式之間交換資料時最常用的格式之一。">JSON</span>，不要 markdown 標記：
+{"title": "...", "summary": "...", "category": "..."}`</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">這是送給 AI 的「指令」，告訴它扮演什麼角色</div>
+            <div class="tl">規則一：標題不能超過 15 個字</div>
+            <div class="tl">規則二：摘要不能超過 50 個字</div>
+            <div class="tl">規則三：從四個分類中選一個最適合的</div>
+            <div class="tl">最重要的：回傳純 JSON 格式，方便程式直接使用</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title"
+            ><span
+              class="term"
+              data-definition="Prompt Engineering 是設計和優化 AI 提示詞的技術。透過精心設計的指令，你可以精準控制 AI 的輸出格式、風格和內容。"
+              >Prompt Engineering</span
+            >
+            的威力</span
+          >
+          <p>
+            這段提示詞就是整個 AI 功能的核心。改幾個字就能完全改變 AI
+            的行為。比如把「15 字」改成「30 字」，卡片標題就會變長。理解 prompt
+            engineering 讓你能精準控制 AI 的輸出。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 3: Parsing the AI Response ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">解析 AI 回應</h3>
+
+      <p class="animate-in">
+        AI
+        回傳的是一段文字，不是程式能直接用的資料。我們需要從這段文字中「挖出」JSON，再轉成程式能操作的<span
+          class="term"
+          data-definition="物件（Object）是程式中用來組織資料的結構，像一張表格一樣把相關的資料放在一起。例如一張卡片物件包含標題、摘要、分類三個欄位。"
+          >物件</span
+        >。
+      </p>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/card-generator.ts</span>
+          <pre>parseResponse(text: string): ParsedCard {
+  const match = text.match(/\{[\s\S]*\}/)
+  if (!match) {
+    throw new Error(`無法<span class="term" data-definition="解析（Parse）是把一段文字按照特定規則拆解、轉換成程式能理解的結構化資料的過程。">解析</span> AI 回應：${text}`)
+  }
+  const parsed = JSON.parse(match[0])
+  if (!parsed.title || !parsed.summary || !parsed.category) {
+    throw new Error('AI 回應缺少必要欄位')
+  }
+  return parsed as ParsedCard
+}</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">解析 AI 回傳的文字，找出裡面的卡片資料</div>
+            <div class="tl">
+              用<span
+                class="term"
+                data-definition="正則表達式（Regular Expression，簡稱 regex）是一種用特殊符號來描述文字模式的工具。例如 /\\{[\\s\\S]*\\}/ 表示「找到大括號包起來的所有內容」。"
+                >正則表達式</span
+              >找到 JSON（大括號包起來的部分）
+            </div>
+            <div class="tl">
+              如果找不到 JSON，就<span
+                class="term"
+                data-definition="拋出錯誤（throw Error）是程式遇到無法處理的狀況時，主動發出一個錯誤訊號。上層程式可以用 try-catch 來接住這個錯誤並做處理。"
+                >拋出錯誤</span
+              >
+            </div>
+            <div class="tl">把找到的 JSON 文字轉成程式能用的物件</div>
+            <div class="tl">檢查三個必要欄位是否都存在</div>
+            <div class="tl">如果缺少任何欄位，也拋出錯誤</div>
+            <div class="tl">通過所有檢查後，回傳解析好的卡片</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        AI 有時候會在 JSON 前後加上解釋文字。regex 的
+        <code>/\{[\s\S]*\}/</code> 就是用來「從一堆文字中挖出 JSON」的工具。
+      </p>
+    </div>
+
+    <!-- ═══════════════ Screen 4: The Complete Card Generation Flow ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">卡片生成完整流程</h3>
+
+      <p class="animate-in">
+        按下「下一步」，看看從組裝提示詞到產出一張完整卡片的完整旅程。
+      </p>
+
+      <div
+        class="flow-animation animate-in"
+        id="flow-module4"
+        data-steps='[
+  {"highlight":"flow-actor-1","label":"組裝提示詞：角色設定 + 規則 + 逐字稿"},
+  {"packet":true,"from":"actor-1","to":"actor-2","label":"把提示詞送給 Gemini 2.0 Flash 模型"},
+  {"highlight":"flow-actor-2","label":"Gemini 分析逐字稿，生成 JSON 回應"},
+  {"packet":true,"from":"actor-2","to":"actor-3","label":"回傳的文字中包含一段 JSON"},
+  {"highlight":"flow-actor-3","label":"用 regex 從回應中提取 JSON"},
+  {"highlight":"flow-actor-3","label":"驗證 title、summary、category 三個欄位"},
+  {"highlight":"flow-actor-3","label":"加上 UUID 和時間戳，組成完整卡片"}
+]'
+      >
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1">
+            <div class="flow-actor-icon">📝</div>
+            <span>Prompt<br />提示詞</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-2">
+            <div class="flow-actor-icon">🤖</div>
+            <span
+              ><span
+                class="term"
+                data-definition="Google 開發的 AI 模型 API。這個 App 使用 Gemini 2.0 Flash 版本，速度快、成本低，適合即時生成教學卡片。"
+                >Gemini</span
+              >
+              API</span
+            >
+          </div>
+          <div class="flow-actor" id="flow-actor-3">
+            <div class="flow-actor-icon">📋</div>
+            <span>Card<br />卡片</span>
+          </div>
+        </div>
+        <div class="flow-packet"></div>
+        <div class="flow-step-label">按「下一步」開始</div>
+        <div class="flow-controls">
+          <button class="btn btn-primary flow-next-btn">下一步</button>
+          <button class="btn flow-reset-btn">重來</button>
+          <span class="flow-progress">Step 0 / 7</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 5: Quiz ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">隨堂測驗</h3>
+
+      <div class="quiz-container animate-in" id="quiz-module4">
+        <!-- Q1 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="沒錯！parseResponse 用 regex /\{[\s\S]*\}/ 來找出大括號包裹的部分。不管前後有多少文字，都能精準提取。"
+          data-explanation-wrong="關鍵在 regex：/\{[\s\S]*\}/。它會找到第一個 { 到最後一個 } 之間的所有內容。前後的文字完全不影響。"
+        >
+          <p class="quiz-question">
+            AI
+            回傳了這段文字：「好的，以下是卡片：{&quot;title&quot;:&quot;Props&quot;,&quot;summary&quot;:&quot;傳遞資料&quot;,&quot;category&quot;:&quot;concept&quot;}」。程式能正確處理嗎？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 不能，因為有多餘的文字
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 可以，regex 會自動提取
+              JSON 部分
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 不能，JSON 格式不正確
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div
+          class="quiz-question-block"
+          data-correct="C"
+          data-explanation-right="正確！只要在 systemPrompt 裡加一句「請用口語化的風格撰寫摘要」就行了。這就是 prompt engineering — 改幾個字就能改變 AI 行為。"
+          data-explanation-wrong="AI 的行為幾乎完全由提示詞決定。改 prompt 比改任何程式碼都快速有效。"
+        >
+          <p class="quiz-question">
+            你想讓 AI 用更口語的風格寫摘要。最快的方法是？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 修改 React 元件的顯示邏輯
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 換一個 AI 模型
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 修改 card-generator.ts
+              裡的提示詞
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="答對了！generate 方法有 try-catch，錯誤會透過 WebSocket 送回前端，ControlPage 會顯示一個紅色 toast 提示，4 秒後自動消失。"
+          data-explanation-wrong="看一下錯誤處理流程：card-generator 的 try-catch 捕捉錯誤 → ws-handler 把錯誤訊息送回前端 → ControlPage 顯示 error toast → 4 秒後自動清除。"
+        >
+          <p class="quiz-question">
+            如果 Gemini API 暫時無法連線，使用者會看到什麼？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 整個網頁當掉
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 一則錯誤訊息，4
+              秒後自動消失
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 什麼都不會發生
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">
+          檢查答案
+        </button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">
+          重新作答
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-5" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">05</span>
+      <h2 class="module-title">東西壞了怎麼辦</h2>
+      <p class="module-subtitle">
+        當偵探 — 除錯就像調查犯罪現場。觀察症狀、追蹤證據、縮小嫌疑犯範圍。
+      </p>
+    </header>
+
+    <!-- ═══════════════ Screen 1: The Error Flow ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">錯誤處理流程</h3>
+
+      <p class="animate-in">
+        寫程式一定會遇到
+        bug。重點不是避免所有錯誤，而是建立一套系統讓錯誤「被看見、被處理、被通知」。
+      </p>
+
+      <div class="step-cards stagger-children animate-in">
+        <div class="step-card animate-in">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>CardGenerator 呼叫 Gemini API 失敗</strong>
+            <p>
+              <span
+                class="term"
+                data-definition="try-catch 是程式裡的「安全網」。try 區塊裡放可能出錯的程式碼，如果真的出錯了，程式不會當掉，而是跳到 catch 區塊執行你寫好的錯誤處理。"
+                >try-catch</span
+              >
+              捕捉錯誤
+            </p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>ws-handler 收到錯誤</strong>
+            <p>組裝 error 訊息送回前端</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>ControlPage 收到 error 訊息</strong>
+            <p>顯示紅色 toast</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>4 秒後 toast 自動消失</strong>
+            <p>使用者可以重試</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/ws-handler.ts</span>
+          <pre>case 'generate-card': {
+  <span class="term" data-definition="broadcast 是「廣播」函式，會把訊息發送給同一個房間裡的所有連線。就像對講機頻道裡所有人都能聽到。">broadcast</span>(msg.roomId, { type: 'card-generating', category: msg.category })
+  try {
+    const card = await generateCard(msg.transcript, msg.category)
+    roomManager.addCard(msg.roomId, card)
+    broadcast(msg.roomId, { type: 'card-added', card })
+  } catch (error) {
+    send({
+      type: 'error',
+      message: `卡片生成失敗：${error instanceof Error ? error.message : '未知錯誤'}`,
+    })
+  }
+  break
+}</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">當收到「生成卡片」的請求時...</div>
+            <div class="tl">
+              先廣播「正在生成中」的狀態給所有人（顯示 loading）
+            </div>
+            <div class="tl">嘗試呼叫 AI 生成卡片</div>
+            <div class="tl">成功的話：把卡片存進房間，再廣播給所有人</div>
+            <div class="tl">如果失敗（catch）：只通知發送請求的那個人</div>
+            <div class="tl">錯誤訊息包含失敗原因，方便排查</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title"
+            ><span
+              class="term"
+              data-definition="例外處理（Exception Handling）是程式遇到意料之外的錯誤時的應對機制。try-catch 就是最常見的例外處理方式：嘗試執行，失敗就走備案。"
+              >例外處理</span
+            >的設計哲學</span
+          >
+          <p>
+            注意成功和失敗的處理方式不同：成功時用 broadcast
+            通知「所有人」，失敗時用 send
+            只通知「發送請求的那個人」。這樣其他使用者不會看到別人的錯誤訊息。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 2: Common Bug Scenarios ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">常見的 Bug 情境</h3>
+
+      <div class="pattern-cards stagger-children">
+        <div class="pattern-card animate-in" style="--stagger-index: 0">
+          <div
+            class="pattern-icon"
+            style="
+              background: rgba(217, 79, 48, 0.12);
+              color: var(--color-actor-1);
+            "
+          >
+            🔇
+          </div>
+          <div class="pattern-title" style="color: var(--color-actor-1)">
+            麥克風沒有權限
+          </div>
+          <p class="pattern-desc">症狀：逐字稿完全沒有文字</p>
+          <p class="pattern-desc">原因：瀏覽器沒有取得麥克風權限</p>
+          <p class="pattern-desc">解法：檢查瀏覽器的權限設定</p>
+        </div>
+        <div class="pattern-card animate-in" style="--stagger-index: 1">
+          <div
+            class="pattern-icon"
+            style="
+              background: rgba(42, 123, 155, 0.12);
+              color: var(--color-actor-2);
+            "
+          >
+            🔌
+          </div>
+          <div class="pattern-title" style="color: var(--color-actor-2)">
+            WebSocket 斷線
+          </div>
+          <p class="pattern-desc">症狀：按按鈕沒反應，線上人數不更新</p>
+          <p class="pattern-desc">原因：網路中斷或伺服器重啟</p>
+          <p class="pattern-desc">解法：重新整理頁面會自動重連</p>
+        </div>
+        <div class="pattern-card animate-in" style="--stagger-index: 2">
+          <div
+            class="pattern-icon"
+            style="
+              background: rgba(119, 87, 174, 0.12);
+              color: var(--color-actor-3);
+            "
+          >
+            🤖
+          </div>
+          <div class="pattern-title" style="color: var(--color-actor-3)">
+            AI 回傳異常格式
+          </div>
+          <p class="pattern-desc">症狀：按了按鈕但卡片沒出現，出現錯誤提示</p>
+          <p class="pattern-desc">原因：Gemini 回傳的文字不包含合法 JSON</p>
+          <p class="pattern-desc">解法：檢查 prompt 設計和 API 回應</p>
+        </div>
+        <div class="pattern-card animate-in" style="--stagger-index: 3">
+          <div
+            class="pattern-icon"
+            style="
+              background: rgba(196, 150, 50, 0.12);
+              color: var(--color-actor-4);
+            "
+          >
+            🏠
+          </div>
+          <div class="pattern-title" style="color: var(--color-actor-4)">
+            房間不存在
+          </div>
+          <p class="pattern-desc">症狀：學生加入後看到錯誤</p>
+          <p class="pattern-desc">原因：房間 ID 打錯或伺服器重啟後房間消失</p>
+          <p class="pattern-desc">解法：請老師重新建立房間</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 3: The Testing Safety Net ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">測試安全網</h3>
+
+      <div class="icon-rows stagger-children">
+        <div class="icon-row animate-in" style="--stagger-index: 0">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(45, 139, 85, 0.12);
+              color: var(--color-actor-5);
+            "
+          >
+            ✅
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-5)"
+              ><span
+                class="term"
+                data-definition="單元測試（Unit Test）是針對程式裡最小單位（通常是一個函式）的測試。確認這個函式在各種輸入下都能給出正確的輸出。"
+                >單元測試</span
+              ></strong
+            >
+            <p>
+              測試單一功能是否正確。例如：createRoom
+              真的會建立房間嗎？parseResponse 能正確解析 JSON 嗎？
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 1">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(42, 123, 155, 0.12);
+              color: var(--color-actor-2);
+            "
+          >
+            🔗
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-2)">整合測試</strong>
+            <p>
+              測試多個元件合作是否正常。例如：收到 generate-card
+              訊息後，整個流程能走完嗎？
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 2">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(217, 79, 48, 0.12);
+              color: var(--color-actor-1);
+            "
+          >
+            🖥️
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-1)">元件測試</strong>
+            <p>測試 UI 是否正確渲染。例如：Board 元件有正確顯示四個分類嗎？</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/tests/ws-handler.test.ts</span>
+          <pre>it('create-room：建立房間並回傳 roomId', async () => {
+  const msg: ClientMessage = { type: 'create-room', roomName: 'React 入門' }
+  await handleMessage(msg, 'conn-1', roomManager, send, broadcast, generateCard)
+  <span class="term" data-definition="expect 是測試框架裡的「斷言」函式。它的意思是「我預期這個值應該是...」。如果實際結果和預期不符，測試就會失敗。">expect</span>(send).toHaveBeenCalledWith(
+    expect.objectContaining({ type: 'room-created', roomName: 'React 入門' })
+  )
+})</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">測試案例：建立房間後應該回傳 room-created 訊息</div>
+            <div class="tl">模擬一個「建立房間」的請求</div>
+            <div class="tl">呼叫 handleMessage 處理這個請求</div>
+            <div class="tl">驗證：send 函式確實被呼叫了</div>
+            <div class="tl">
+              而且送出的訊息包含 type: room-created 和正確的房間名稱
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title"
+            ><span
+              class="term"
+              data-definition="Mock 是測試裡的「替身演員」。用假的物件代替真實的外部依賴（像 WebSocket 連線或 AI API），讓測試可以在不依賴外部服務的情況下驗證邏輯。"
+              >Mock</span
+            >
+            與
+            <span
+              class="term"
+              data-definition="Assert（斷言）是測試裡的「驗證」步驟。你告訴程式「結果應該是什麼」，如果不符合，測試就失敗。expect(...).toBe(...) 就是一種斷言。"
+              >Assert</span
+            ></span
+          >
+          <p>
+            測試裡的 send 和 broadcast 都是 mock（模擬物件）— 它們不會真的送出
+            WebSocket
+            訊息，但會記錄「被呼叫了幾次、帶了什麼參數」，讓你驗證流程是否正確。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 4: Spot the Bug Challenge ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">找出 Bug 挑戰</h3>
+
+      <p class="animate-in">
+        以下程式碼處理「使用者斷線」的邏輯。裡面藏了一個真實的 bug —
+        點擊你認為有問題的那一行。
+      </p>
+
+      <div class="bug-challenge animate-in">
+        <h3>找出有問題的那一行</h3>
+        <div class="bug-code">
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">1</span>
+            <code>ws.on('close', () => {</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">2</span>
+            <code> const roomId = connectionRooms.get(connectionId)</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">3</span>
+            <code> if (roomId) {</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">4</span>
+            <code> roomManager.removeConnection(roomId, connectionId)</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">5</span>
+            <code> connectionRooms.delete(connectionId)</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">6</span>
+            <code> const count = roomManager.getOnlineCount(roomId)</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">7</span>
+            <code>
+              const payload = JSON.stringify({ type: 'online-count', count
+              })</code
+            >
+          </div>
+          <div
+            class="bug-line bug-target"
+            onclick="checkBugLine(this, true)"
+            data-explanation="找到了！wss.clients.forEach 會發送給「所有」連線的使用者，不只是同一個房間的人。正確的做法是只遍歷 room.connections 裡的連線。這是一個真實發現的 bug — 在 code review 中被找出來的。"
+          >
+            <span class="line-num">8</span>
+            <code> wss.clients.forEach((client) => {</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">9</span>
+            <code> if (client.readyState === WebSocket.OPEN) {</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">10</span>
+            <code> client.send(payload)</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">11</span>
+            <code> }</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">12</span>
+            <code> })</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">13</span>
+            <code> }</code>
+          </div>
+          <div
+            class="bug-line"
+            onclick="checkBugLine(this, false)"
+            data-hint="這行沒問題 — 再想想看，哪一行會把訊息送給太多人？"
+          >
+            <span class="line-num">14</span>
+            <code>})</code>
+          </div>
+        </div>
+        <div class="bug-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 5: Quiz + Course Wrap-up ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">隨堂測驗</h3>
+
+      <div class="quiz-container animate-in" id="quiz-module5">
+        <!-- Q1 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="正確！開發者工具是偵探的放大鏡。看 WebSocket 的訊息流可以確認資料有沒有送出和收到，Console 可以看到任何錯誤。"
+          data-explanation-wrong="除錯的第一步永遠是「看證據」。瀏覽器的開發者工具（F12）可以看到所有 WebSocket 訊息和 JavaScript 錯誤，這是最快找到線索的地方。"
+        >
+          <p class="quiz-question">
+            使用者回報「按下按鈕後卡片沒出現」。你會先檢查哪裡？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 檢查 CSS
+              樣式有沒有隱藏卡片
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 打開瀏覽器的開發者工具，看
+              WebSocket 訊息和 Console 錯誤
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 重新安裝 npm 套件
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="沒錯！ws-handler.ts 的 catch 區塊是處理錯誤的地方。在那裡加上重試邏輯最合適。card-generator 負責「生成」，ws-handler 負責「流程控制」。"
+          data-explanation-wrong="想一下職責分工：card-generator 只負責呼叫 AI，ws-handler 負責整個流程（包括錯誤處理）。重試是「流程控制」的一部分。"
+        >
+          <p class="quiz-question">
+            你想增加一個功能：當 AI 生成失敗時自動重試一次。你會改哪個檔案？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> ControlPage.tsx
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> ws-handler.ts
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> card-generator.ts
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="正確！這叫做「隔離測試」。用 mock 代替真實的外部依賴（WebSocket、AI API），讓測試只驗證你要測的那個功能，不會因為網路問題而失敗。"
+          data-explanation-wrong="測試的核心原則之一是「隔離」。如果測試依賴真實的 WebSocket，網路斷線就會讓測試失敗 — 但那不是你要測的東西。Mock 讓你專注在業務邏輯。"
+        >
+          <p class="quiz-question">
+            為什麼測試裡用 mock（模擬物件）代替真的 WebSocket 連線？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> WebSocket 太慢了
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span>
+              測試應該只驗證一個功能，不依賴外部連線
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> Mock 比較便宜
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-module5')">
+          檢查答案
+        </button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module5')">
+          重新作答
+        </button>
+      </div>
+
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">🎓</div>
+        <div class="callout-content">
+          <strong class="callout-title">恭喜完成課程！</strong>
+          <p>
+            你現在理解了即時教學看板的完整運作方式：從語音辨識、WebSocket
+            即時通訊、AI 卡片生成、到錯誤處理和測試。這些知識能幫你更精準地指揮
+            AI 工具、更快找到問題、做出更好的架構決策。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

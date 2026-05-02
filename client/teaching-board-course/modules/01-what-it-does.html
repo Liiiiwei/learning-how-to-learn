@@ -1,0 +1,394 @@
+<section class="module" id="module-1" style="background: var(--color-bg)">
+  <div class="module-content">
+    <!-- 模組標題 -->
+    <div class="module-header animate-in">
+      <span class="module-number">01</span>
+      <h2 class="module-title">這個 App 做了什麼</h2>
+      <p class="module-subtitle">
+        一場即時演出：老師是表演者，AI 是混音師，學生是觀眾
+      </p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 1: The Big Picture -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-1">
+      <h3 class="screen-heading animate-in">全景總覽</h3>
+
+      <p class="animate-in">
+        想像你正在上課，老師邊講邊按下一個快捷鍵，幾秒後，一張精美的重點卡片就出現在所有學生的螢幕上。這就是即時教學看板。
+      </p>
+
+      <p class="animate-in">
+        就像一場演唱會：老師是台上的歌手，<span
+          class="term"
+          data-definition="Google 開發的大型語言模型，擅長理解和生成文字內容。這個 App 用它來從老師的逐字稿中自動擷取重點。"
+          >Gemini</span
+        >
+        是控制室裡的混音師即時處理聲音，學生則是台下看到燈光特效的觀眾。
+      </p>
+
+      <div class="pattern-cards stagger-children animate-in">
+        <div class="pattern-card animate-in">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-accent-light);
+              color: var(--color-accent);
+            "
+          >
+            🎤
+          </div>
+          <div class="pattern-title">語音辨識</div>
+          <p class="pattern-desc">
+            <span
+              class="term"
+              data-definition="你用來上網的軟體，例如 Chrome、Safari、Firefox。它不只能看網頁，還能使用麥克風、鏡頭等硬體功能。"
+              >瀏覽器</span
+            >即時把老師的話轉成文字
+          </p>
+        </div>
+        <div class="pattern-card animate-in">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-info-light);
+              color: var(--color-info);
+            "
+          >
+            🤖
+          </div>
+          <div class="pattern-title">AI 擷取</div>
+          <p class="pattern-desc">Google Gemini 從逐字稿中抽出重點</p>
+        </div>
+        <div class="pattern-card animate-in">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-success-light);
+              color: var(--color-success);
+            "
+          >
+            📡
+          </div>
+          <div class="pattern-title">即時同步</div>
+          <p class="pattern-desc">
+            <span
+              class="term"
+              data-definition="一種讓瀏覽器和伺服器保持「持久連線」的技術。不像一般網頁請求是一問一答，WebSocket 讓雙方可以隨時互傳訊息，就像打電話一樣。"
+              >WebSocket</span
+            >
+            讓所有人同時看到新卡片
+          </p>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        三個能力串在一起，就構成了這個 App 的核心：老師說的話，經過 AI
+        處理，變成所有人螢幕上的卡片。整個過程只要幾秒鐘。
+      </p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 2: The User Journey (Step Cards) -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-2">
+      <h3 class="screen-heading animate-in">使用者旅程：從開課到看見卡片</h3>
+
+      <p class="animate-in">
+        整個流程只有六步，從老師開房間到學生看到卡片，中間全部自動完成。
+      </p>
+
+      <div class="step-cards stagger-children animate-in">
+        <div class="step-card animate-in">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>老師開一個房間</strong>
+            <p>輸入課程名稱，系統自動產生一個專屬連結</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>學生用連結加入同一個房間</strong>
+            <p>點開連結就能進入，不需要帳號密碼</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>老師開始上課，瀏覽器持續辨識語音</strong>
+            <p>瀏覽器的語音辨識功能會即時把老師說的話轉成文字</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>老師按下 ⌘1~⌘4，觸發 AI 生成卡片</strong>
+            <p>不同的快捷鍵對應不同類型的卡片（概念、步驟、比較等）</p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong
+              ><span
+                class="term"
+                data-definition="一台全天候運作的電腦，負責接收、處理、轉發資料。你看不到它，但它是所有人之間的中繼站。"
+                >伺服器</span
+              >收到文字，送給 Google Gemini</strong
+            >
+            <p>
+              伺服器把逐字稿和指令打包，透過
+              <span
+                class="term"
+                data-definition="應用程式介面（Application Programming Interface）。簡單說就是程式之間溝通的窗口，像餐廳的點餐櫃台一樣。"
+                >API</span
+              >
+              送給 AI
+            </p>
+          </div>
+        </div>
+        <div class="step-card animate-in">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <strong
+              >Gemini 回傳<span
+                class="term"
+                data-definition="資料按照固定格式排列好，例如標題在一個欄位、內容在另一個欄位。程式才知道哪段文字該放在哪裡。"
+                >結構化</span
+              >卡片，即時推送給所有人</strong
+            >
+            <p>AI 回傳的卡片帶有標題和摘要，立刻出現在每位學生的螢幕上</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 3: Data Flow Animation -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-3">
+      <h3 class="screen-heading animate-in">資料流動動畫</h3>
+
+      <p class="animate-in">
+        按下「下一步」，看看一張卡片從誕生到出現在學生螢幕上，經歷了哪些站點。
+      </p>
+
+      <div
+        class="flow-animation animate-in"
+        id="flow-module1"
+        data-steps='[
+    {"highlight":"flow-actor-1","label":"老師說話，瀏覽器的 Web Speech API 把語音變成文字"},
+    {"highlight":"flow-actor-1","label":"老師按下 ⌘1（概念），觸發卡片生成"},
+    {"packet":true,"from":"actor-1","to":"actor-2","label":"瀏覽器透過 WebSocket 把逐字稿送到伺服器"},
+    {"highlight":"flow-actor-2","label":"伺服器收到訊息，準備呼叫 AI"},
+    {"packet":true,"from":"actor-2","to":"actor-3","label":"伺服器把逐字稿和提示詞送給 Gemini API"},
+    {"highlight":"flow-actor-3","label":"Gemini 分析內容，產生標題和摘要"},
+    {"packet":true,"from":"actor-3","to":"actor-2","label":"Gemini 回傳 JSON 格式的卡片資料"},
+    {"packet":true,"from":"actor-2","to":"actor-4","label":"伺服器把新卡片即時推送給所有學生"},
+    {"highlight":"flow-actor-4","label":"學生的看板上出現新卡片，帶有淡入動畫"}
+  ]'
+      >
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1">
+            <div class="flow-actor-icon">🎤</div>
+            <span>瀏覽器<br />Browser</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-2">
+            <div class="flow-actor-icon">🖥️</div>
+            <span>伺服器<br />Server</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-3">
+            <div class="flow-actor-icon">🤖</div>
+            <span>Gemini AI</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-4">
+            <div class="flow-actor-icon">👁️</div>
+            <span>學生端<br />Students</span>
+          </div>
+        </div>
+        <div class="flow-packet"></div>
+        <div class="flow-step-label">按「下一步」開始</div>
+        <div class="flow-controls">
+          <button class="btn btn-primary flow-next-btn">下一步</button>
+          <button class="btn flow-reset-btn">重來</button>
+          <span class="flow-progress">Step 0 / 9</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- Screen 4: Callout + Quiz -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-1-4">
+      <h3 class="screen-heading animate-in">關鍵觀念與小測驗</h3>
+
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content">
+          <span class="callout-title">關鍵觀念：前端 vs 後端</span>
+          <p>
+            這個 App 有兩個部分同時運作：「<span
+              class="term"
+              data-definition="使用者在瀏覽器裡直接看到、可以互動的畫面部分。包括按鈕、卡片、動畫等所有視覺元素。"
+              >前端</span
+            >」是你在瀏覽器裡看到的畫面（<span
+              class="term"
+              data-definition="由 Meta（Facebook）開發的前端框架，用來建構互動式網頁介面。它把畫面拆成一個個可重複使用的「元件」。"
+              >React</span
+            >），「<span
+              class="term"
+              data-definition="使用者看不見的伺服器端程式。負責處理資料、與 AI 溝通、管理房間連線等幕後邏輯。"
+              >後端</span
+            >」是一台看不見的伺服器在背後處理邏輯（<span
+              class="term"
+              data-definition="讓 JavaScript 可以在伺服器上執行的平台。原本 JavaScript 只能在瀏覽器裡跑，有了 Node.js 就能拿來寫後端程式。"
+              >Node.js</span
+            >）。就像演唱會裡，舞台上的表演是前端，控制室裡的混音師是後端。
+          </p>
+        </div>
+      </div>
+
+      <!-- 測驗 -->
+      <div class="quiz-container animate-in" id="quiz-module1">
+        <h4
+          style="
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-6);
+          "
+        >
+          確認你理解了 🎯
+        </h4>
+
+        <!-- Q1 -->
+        <div
+          class="quiz-question-block"
+          data-correct="C"
+          data-explanation-right="沒錯！訊息先透過 WebSocket 送到伺服器，再由伺服器轉給 Gemini。"
+          data-explanation-wrong="想一下資料的流向：老師的瀏覽器 → 伺服器 → Gemini → 伺服器 → 所有人。第一站一定是伺服器。"
+        >
+          <div class="quiz-question">
+            Q1：老師按下 ⌘2 之後，第一個收到訊息的是誰？
+          </div>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 學生的瀏覽器
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> Google Gemini
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 伺服器
+            </button>
+            <button
+              class="quiz-option"
+              data-value="D"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 老師自己的看板
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="對！語音辨識只影響「輸入」，看板顯示、WebSocket 連線、已有的卡片都不受影響。"
+          data-explanation-wrong="麥克風壞了只影響語音輸入這一環。想想看：卡片顯示、房間連線這些功能需要麥克風嗎？"
+        >
+          <div class="quiz-question">
+            Q2：如果老師的麥克風壞了，哪些功能還能正常運作？
+          </div>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 什麼都不能用了
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span>
+              可以看板面，但無法生成新卡片
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> AI 會自動生成卡片
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="正是如此！一般的 HTTP 請求是「你問我答」模式，學生必須一直問伺服器有沒有新卡片。WebSocket 建立持久連線，伺服器可以主動推送。"
+          data-explanation-wrong="關鍵在於「誰能先開口」。一般的網頁請求只能由瀏覽器發起，伺服器不能主動說話。但教學看板需要伺服器在有新卡片時「主動」通知所有學生。"
+        >
+          <div class="quiz-question">
+            Q3：為什麼需要 WebSocket 而不用一般的網頁請求？
+          </div>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> WebSocket 比較安全
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span>
+              一般請求無法讓伺服器主動推送資料給學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> WebSocket 速度比較快
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div style="margin-top: var(--space-6)">
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">
+            檢查答案
+          </button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">
+            重新作答
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

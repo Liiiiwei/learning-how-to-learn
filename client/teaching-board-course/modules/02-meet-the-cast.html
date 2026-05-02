@@ -1,0 +1,566 @@
+<section class="module" id="module-2" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <div class="module-header animate-in">
+      <span class="module-number">02</span>
+      <h2 class="module-title">認識演員們</h2>
+      <p class="module-subtitle">
+        每個檔案就像劇組成員 — 導演分配場景、演員負責演出、場務處理幕後技術。
+      </p>
+    </div>
+
+    <!-- ────────────── Screen 1: The Project Map ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">專案地圖</h3>
+      <p>
+        整個專案的檔案結構就像一份劇組名單。每個檔案都有自己的職責，互不干擾。
+      </p>
+
+      <div class="file-tree stagger-children">
+        <div
+          class="ft-folder animate-in"
+          style="--stagger-index: 0; margin-left: 0"
+        >
+          <span class="ft-name">client/src/</span>
+          <div class="ft-children">
+            <div class="ft-folder animate-in" style="--stagger-index: 1">
+              <span class="ft-name">components/</span>
+              <span class="ft-desc">— 可重複使用的 UI 積木</span>
+              <div class="ft-children">
+                <div class="ft-file animate-in" style="--stagger-index: 2">
+                  <span class="ft-name">Board.tsx</span>
+                  <span class="ft-desc">— 主看板（顯示所有卡片）</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 3">
+                  <span class="ft-name">Card.tsx</span>
+                  <span class="ft-desc">— 單張卡片</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 4">
+                  <span class="ft-name">CategorySection.tsx</span>
+                  <span class="ft-desc">— 分類區塊</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 5">
+                  <span class="ft-name">ControlPanel.tsx</span>
+                  <span class="ft-desc">— 教師控制台</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 6">
+                  <span class="ft-name">TranscriptDisplay.tsx</span>
+                  <span class="ft-desc">— 即時逐字稿</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 7">
+                  <span class="ft-name">TriggerButtons.tsx</span>
+                  <span class="ft-desc">— 生成按鈕</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ft-folder animate-in" style="--stagger-index: 8">
+              <span class="ft-name">hooks/</span>
+              <span class="ft-desc">— 幕後技術人員</span>
+              <div class="ft-children">
+                <div class="ft-file animate-in" style="--stagger-index: 9">
+                  <span class="ft-name">useSpeechRecognition.ts</span>
+                  <span class="ft-desc">— 語音辨識</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 10">
+                  <span class="ft-name">useWebSocket.ts</span>
+                  <span class="ft-desc">— 即時連線</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 11">
+                  <span class="ft-name">useKeyboardShortcut.ts</span>
+                  <span class="ft-desc">— 快捷鍵偵測</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ft-folder animate-in" style="--stagger-index: 12">
+              <span class="ft-name">pages/</span>
+              <span class="ft-desc">— 兩個主要頁面</span>
+              <div class="ft-children">
+                <div class="ft-file animate-in" style="--stagger-index: 13">
+                  <span class="ft-name">ControlPage.tsx</span>
+                  <span class="ft-desc">— 教師端</span>
+                </div>
+                <div class="ft-file animate-in" style="--stagger-index: 14">
+                  <span class="ft-name">BoardPage.tsx</span>
+                  <span class="ft-desc">— 學生端</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ft-file animate-in" style="--stagger-index: 15">
+              <span class="ft-name">App.tsx</span>
+              <span class="ft-desc"
+                >— 導演（<span
+                  class="term"
+                  data-definition="路由就是網址對應到頁面的規則。例如 /control 顯示教師端、/board 顯示學生端。App.tsx 負責定義這些規則。"
+                  >路由</span
+                >分配）</span
+              >
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 16">
+              <span class="ft-name">types.ts</span>
+              <span class="ft-desc"
+                >— 共用劇本（<span
+                  class="term"
+                  data-definition="型別定義就是告訴程式「這個東西長什麼樣子」。例如一張卡片有標題、內容、分類 — 型別就是這份規格書。"
+                  >型別</span
+                >定義）</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="ft-folder animate-in"
+          style="--stagger-index: 17; margin-left: 0"
+        >
+          <span class="ft-name">server/src/</span>
+          <div class="ft-children">
+            <div class="ft-file animate-in" style="--stagger-index: 18">
+              <span class="ft-name">index.ts</span>
+              <span class="ft-desc">— 伺服器入口</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 19">
+              <span class="ft-name">ws-handler.ts</span>
+              <span class="ft-desc">— WebSocket 訊息處理</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 20">
+              <span class="ft-name">room-manager.ts</span>
+              <span class="ft-desc">— 房間管理</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 21">
+              <span class="ft-name">card-generator.ts</span>
+              <span class="ft-desc">— AI 卡片生成</span>
+            </div>
+            <div class="ft-file animate-in" style="--stagger-index: 22">
+              <span class="ft-name">types.ts</span>
+              <span class="ft-desc">— 伺服器端型別</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">🎬</span>
+        <div class="callout-content">
+          <span class="callout-title">劇組比喻</span>
+          <p>
+            App.tsx 是導演，決定誰上場；<span
+              class="term"
+              data-definition="元件是一塊可重複使用的 UI 積木。例如 Card.tsx 就是一個元件 — 你可以在不同地方放很多張卡片，但它們都用同一個模板。"
+              >元件</span
+            >是演員，負責畫面呈現；hooks 是場務，在幕後處理技術工作。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 2: The Four Categories ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">四大分類</h3>
+      <p>這個 App 把 AI 生成的卡片分成四個類別，每個類別有自己的顏色和圖示。</p>
+
+      <div class="pattern-cards stagger-children">
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 0; border-top-color: #6366f1"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(99, 102, 241, 0.12); color: #6366f1"
+          >
+            💡
+          </div>
+          <div class="pattern-title">概念 concept</div>
+          <p class="pattern-desc">核心觀念解釋</p>
+        </div>
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 1; border-top-color: #f59e0b"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(245, 158, 11, 0.12); color: #f59e0b"
+          >
+            📖
+          </div>
+          <div class="pattern-title">案例 example</div>
+          <p class="pattern-desc">實際範例說明</p>
+        </div>
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 2; border-top-color: #10b981"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(16, 185, 129, 0.12); color: #10b981"
+          >
+            🔧
+          </div>
+          <div class="pattern-title">技巧 tips</div>
+          <p class="pattern-desc">實用小訣竅</p>
+        </div>
+        <div
+          class="pattern-card animate-in"
+          style="--stagger-index: 3; border-top-color: #ef4444"
+        >
+          <div
+            class="pattern-icon"
+            style="background: rgba(239, 68, 68, 0.12); color: #ef4444"
+          >
+            🚀
+          </div>
+          <div class="pattern-title">進階 advanced</div>
+          <p class="pattern-desc">深入延伸內容</p>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">client/src/types.ts</span>
+          <pre><code><span class="code-line"><span class="code-keyword">export</span> <span class="code-keyword">const</span> <span class="code-property">DEFAULT_CATEGORIES</span>: <span class="code-tag">Category</span>[] = [</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;concept&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;概念&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#6366f1&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;💡&quot;</span> },</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;example&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;案例&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#f59e0b&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;📖&quot;</span> },</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;tips&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;技巧&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#10b981&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;🔧&quot;</span> },</span>
+<span class="code-line">  { <span class="code-property">id</span>: <span class="code-string">&quot;advanced&quot;</span>, <span class="code-property">label</span>: <span class="code-string">&quot;進階&quot;</span>, <span class="code-property">color</span>: <span class="code-string">&quot;#ef4444&quot;</span>, <span class="code-property">icon</span>: <span class="code-string">&quot;🚀&quot;</span> },</span>
+<span class="code-line">]</span></code></pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">建立一個固定的分類清單，每個分類都有...</div>
+            <div class="tl">ID（程式用的代號）、顯示名稱、顏色、和圖示</div>
+            <div class="tl">
+              這個清單在前端和後端都會用到 — 是整個 App 的「共用字典」
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">📝</span>
+        <div class="callout-content">
+          <span class="callout-title">術語筆記</span>
+          <p>
+            <span
+              class="term"
+              data-definition='陣列是一種有序的資料集合，用中括號 [] 包起來。例如 ["蘋果", "香蕉", "橘子"] 就是一個有三個元素的陣列。'
+              >陣列</span
+            >是有順序的清單，<span
+              class="term"
+              data-definition='物件是一組「名稱：值」的配對，用大括號 {} 包起來。例如 { id: "concept", label: "概念" } 就是一個物件。'
+              >物件</span
+            >是一包屬性的組合。<span
+              class="term"
+              data-definition="export 是把東西「公開」給其他檔案使用的關鍵字。沒有 export 的東西只能在自己的檔案裡用。"
+              >export</span
+            >
+            表示把這個清單公開給其他檔案使用。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 3: Two Worlds ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">兩個世界 — 教師端 vs 學生端</h3>
+      <p>同一個 App，兩種完全不同的體驗。</p>
+
+      <div class="icon-rows stagger-children">
+        <div class="icon-row animate-in" style="--stagger-index: 0">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(217, 79, 48, 0.12);
+              color: var(--color-actor-1);
+            "
+          >
+            🎛️
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-1)"
+              >ControlPage 教師端</strong
+            >
+            <p>
+              可以看到即時逐字稿，有 4 個分類按鈕可以觸發 AI。可以刪除卡片、匯出
+              Markdown。同時顯示控制台 + 看板。
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 1">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(42, 123, 155, 0.12);
+              color: var(--color-actor-2);
+            "
+          >
+            📺
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-2)"
+              >BoardPage 學生端</strong
+            >
+            <p>
+              只能看到卡片看板，不能觸發生成或刪除。用房間連結加入，純觀看模式。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title">這就是「關注點分離」</span>
+          <p>
+            教師端和學生端看到的畫面不同，但它們共用同一個 Board
+            <span
+              class="term"
+              data-definition="元件是一塊可重複使用的 UI 積木。例如 Card.tsx 就是一個元件 — 你可以在不同地方放很多張卡片，但它們都用同一個模板。"
+              >元件</span
+            >。差別只在於教師端多傳了一個 onDeleteCard
+            <span
+              class="term"
+              data-definition="回呼函式是你交給別人的一段程式碼，等到某件事發生時才執行。例如「當使用者按下刪除按鈕時，執行這個函式」。"
+              >回呼函式</span
+            >。這種做法叫做「<span
+              class="term"
+              data-definition="關注點分離是一種設計原則 — 每個模組只負責自己的事。教師端管控制邏輯，學生端管顯示，互不干擾。"
+              >關注點分離</span
+            >」— 每個頁面只處理自己需要的邏輯。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 4: The Three Hooks ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">三個幕後功臣</h3>
+      <p>
+        Hooks 是 React 的「工具箱」。這個 App 有三個自訂
+        hook，各自負責一項幕後工作。
+      </p>
+
+      <div class="icon-rows stagger-children">
+        <div class="icon-row animate-in" style="--stagger-index: 0">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(123, 109, 170, 0.12);
+              color: var(--color-actor-3);
+            "
+          >
+            🎤
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-3)"
+              >useSpeechRecognition</strong
+            >
+            <p>
+              把瀏覽器的語音辨識 API 包裝成好用的工具。持續收聽、自動重啟、維護
+              60 秒的文字<span
+                class="term"
+                data-definition="緩衝區是暫時存放資料的地方。這裡的緩衝區會持續收集語音辨識的文字，但只保留最近 60 秒的內容。"
+                >緩衝區</span
+              >。
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 1">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(42, 123, 155, 0.12);
+              color: var(--color-actor-2);
+            "
+          >
+            🔌
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-2)">useWebSocket</strong>
+            <p>
+              管理與伺服器的即時連線。偵測連線狀態、自動解析訊息、提供 send
+              <span
+                class="term"
+                data-definition="函式是一段有名字的程式碼，可以被重複呼叫。就像食譜 — 你寫一次，之後隨時可以「執行」它。"
+                >函式</span
+              >。
+            </p>
+          </div>
+        </div>
+        <div class="icon-row animate-in" style="--stagger-index: 2">
+          <div
+            class="icon-circle"
+            style="
+              background: rgba(217, 79, 48, 0.12);
+              color: var(--color-actor-1);
+            "
+          >
+            ⌨️
+          </div>
+          <div>
+            <strong style="color: var(--color-actor-1)"
+              >useKeyboardShortcut</strong
+            >
+            <p>偵測 ⌘1~⌘4 快捷鍵，對應到四個分類。按下後觸發卡片生成。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">useSpeechRecognition.ts</span>
+          <pre><code><span class="code-line"><span class="code-keyword">export</span> <span class="code-keyword">function</span> <span class="code-function">getTranscriptBuffer</span>(</span>
+<span class="code-line">  <span class="code-property">buffer</span>: <span class="code-tag">TranscriptEntry</span>[],</span>
+<span class="code-line">  <span class="code-property">windowMs</span> = <span class="code-number">60_000</span></span>
+<span class="code-line">): <span class="code-tag">string</span> {</span>
+<span class="code-line">  <span class="code-keyword">const</span> <span class="code-property">cutoff</span> = <span class="code-function">Date.now</span>() - <span class="code-property">windowMs</span></span>
+<span class="code-line">  <span class="code-keyword">return</span> <span class="code-property">buffer</span></span>
+<span class="code-line">    .<span class="code-function"><span class="term" data-definition="過濾是從一堆資料中篩選出符合條件的項目。就像用篩子把太大或太小的東西過濾掉，只留下你要的。">filter</span></span>((<span class="code-property">e</span>) <span class="code-operator">=&gt;</span> <span class="code-property">e</span>.<span class="code-property">timestamp</span> &gt;= <span class="code-property">cutoff</span>)</span>
+<span class="code-line">    .<span class="code-function">map</span>((<span class="code-property">e</span>) <span class="code-operator">=&gt;</span> <span class="code-property">e</span>.<span class="code-property">text</span>)</span>
+<span class="code-line">    .<span class="code-function">join</span>(<span class="code-string">&quot;&quot;</span>)</span>
+<span class="code-line">}</span></code></pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">這個函式從緩衝區中取出最近 60 秒的文字</div>
+            <div class="tl">先計算「60 秒前」的時間點</div>
+            <div class="tl">過濾掉太舊的文字，只留下最近的</div>
+            <div class="tl">把留下來的文字串接成一段完整的逐字稿</div>
+            <div class="tl">這段文字就是按下按鈕時送給 AI 的內容</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── Screen 5: Quiz ────────────── -->
+    <div class="screen animate-in">
+      <h3 class="screen-heading">隨堂測驗</h3>
+
+      <div class="quiz-container" id="quiz-module2">
+        <div
+          class="quiz-question-block"
+          data-correct="b"
+          data-explanation-right="沒錯！DEFAULT_CATEGORIES 定義在 types.ts 裡，前端和後端都從這裡讀取。改這一個地方，整個 App 的分類就會更新。"
+          data-explanation-wrong="分類的定義在 types.ts 的 DEFAULT_CATEGORIES 陣列裡。這是一個「共用字典」，前後端都引用它。改一處，全部更新。"
+        >
+          <p class="quiz-question">
+            Q1: 你想讓 AI 生成的卡片多一個「練習題」分類。你需要改哪個檔案？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="a"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> App.tsx
+            </button>
+            <button
+              class="quiz-option"
+              data-value="b"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> types.ts
+            </button>
+            <button
+              class="quiz-option"
+              data-value="c"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> card-generator.ts
+            </button>
+            <button
+              class="quiz-option"
+              data-value="d"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> Board.tsx
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div
+          class="quiz-question-block"
+          data-correct="c"
+          data-explanation-right="答對了！同一個 Card 元件，只要沒收到 onDelete 回呼函式，就不會顯示刪除按鈕。這就是 props 控制行為的威力。"
+          data-explanation-wrong="其實教師端和學生端用的是同一個 Card 元件。差別在於 props — 教師端多傳了一個 onDeleteCard 函式，學生端沒有，所以按鈕就不顯示。"
+        >
+          <p class="quiz-question">
+            Q2: 學生端看不到刪除按鈕，這是怎麼做到的？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="a"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 學生端用了不同的 Card 元件
+            </button>
+            <button
+              class="quiz-option"
+              data-value="b"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span>
+              伺服器不會把刪除按鈕的資料送給學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="c"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 教師端傳了
+              onDeleteCard，學生端沒傳
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div
+          class="quiz-question-block"
+          data-correct="b"
+          data-explanation-right="正確！60 秒的滾動視窗確保送給 AI 的文字是「當下正在討論的主題」，而不是 10 分鐘前的開場白。"
+          data-explanation-wrong="想一下：如果你把整堂課的逐字稿都送給 AI，它怎麼知道你現在要擷取哪個部分的重點？60 秒的窗口讓 AI 聚焦在最近的話題。"
+        >
+          <p class="quiz-question">
+            Q3: 為什麼語音辨識只保留最近 60 秒的文字？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="a"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 瀏覽器記憶體不夠
+            </button>
+            <button
+              class="quiz-option"
+              data-value="b"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 超過 60
+              秒的內容跟當前話題通常無關
+            </button>
+            <button
+              class="quiz-option"
+              data-value="c"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> AI 只能處理 60 秒的文字
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-module2')">
+          檢查答案
+        </button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module2')">
+          重新作答
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

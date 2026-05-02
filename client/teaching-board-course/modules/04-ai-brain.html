@@ -1,0 +1,397 @@
+<section class="module" id="module-4" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">04</span>
+      <h2 class="module-title">AI 的腦袋</h2>
+      <p class="module-subtitle">
+        聯合國的翻譯官 — 老師自由發言，AI
+        像翻譯官一樣聽完長篇演說，產出簡潔的摘要卡片。翻譯官有嚴格規範：標題不超過
+        15 字，摘要不超過 50 字。
+      </p>
+    </header>
+
+    <!-- ═══════════════ Screen 1: Speech to Text ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">語音變文字</h3>
+
+      <p class="animate-in">
+        在 AI 能分析內容之前，得先有文字。瀏覽器內建的
+        <span
+          class="term"
+          data-definition="Web Speech API 是瀏覽器內建的語音辨識功能。不需要安裝任何東西，Chrome 就能直接把你說的話即時轉成文字。"
+          >Web Speech API</span
+        >
+        就像一位速記員，把老師說的每一句話即時轉成文字。
+      </p>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label"
+            >client/src/hooks/useSpeechRecognition.ts</span
+          >
+          <pre>
+const recognition = new webkitSpeechRecognition()
+recognition.continuous = true
+recognition.interimResults = true
+recognition.lang = 'zh-TW'</pre
+          >
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">
+              建立一個<span
+                class="term"
+                data-definition="語音辨識（Speech Recognition）是把人說的話自動轉成文字的技術。瀏覽器內建這個功能，不需要額外安裝。"
+                >語音辨識</span
+              >器
+            </div>
+            <div class="tl">設定為持續收聽模式（不會說完一句就停）</div>
+            <div class="tl">
+              開啟<span
+                class="term"
+                data-definition="即時結果（Interim Results）指的是語音辨識還沒 100% 確認的中間結果。開啟後，使用者邊說就能邊看到文字出現，不用等整句說完。"
+                >即時結果</span
+              >（邊說邊顯示，不用等說完）
+            </div>
+            <div class="tl">設定語言為繁體中文</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        辨識出來的文字不會直接送給 AI，而是先存進一個 60
+        秒的緩衝區。老師按下按鈕時，才把緩衝區裡的文字一次送出。
+      </p>
+
+      <div class="step-cards stagger-children animate-in">
+        <div class="step-card animate-in" style="--stagger-index: 0">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>老師開始上課</strong>
+            <p>語音辨識持續運作，即時把話語轉成文字</p>
+          </div>
+        </div>
+        <div class="step-card animate-in" style="--stagger-index: 1">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>文字存進「緩衝區」</strong>
+            <p>
+              每段確認的文字都附上<span
+                class="term"
+                data-definition="時間戳（Timestamp）是一筆資料被記錄的確切時間。有了時間戳，程式才知道哪些文字是最近 60 秒內說的。"
+                >時間戳</span
+              >，記錄是什麼時候說的
+            </p>
+          </div>
+        </div>
+        <div class="step-card animate-in" style="--stagger-index: 2">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>緩衝區像一條輸送帶</strong>
+            <p>只保留最近 60 秒的文字，超過的自動丟棄</p>
+          </div>
+        </div>
+        <div class="step-card animate-in" style="--stagger-index: 3">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>老師按下按鈕</strong>
+            <p>取出緩衝區的所有文字，一次送給 AI 分析</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 2: The Prompt Engineering ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">提示詞工程</h3>
+
+      <p class="animate-in">
+        文字送到伺服器後，要先組裝成一段「提示詞」才能送給 AI。提示詞就是我們給
+        AI 的指令 — 告訴它該扮演什麼角色、遵守什麼規則。
+      </p>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/card-generator.ts</span>
+          <pre>const systemPrompt = `你是一位教學助理，負責從課堂逐字稿中擷取重點，製作成簡潔的教學卡片。
+
+規則：
+- title：15 字以內的重點標題
+- summary：50 字以內的簡要說明
+- category：從 concept | example | tips | advanced 中選擇${categoryInstruction}
+
+只輸出純 <span class="term" data-definition="JSON（JavaScript Object Notation）是一種資料格式，用大括號 {} 包住，裡面是「名稱：值」的配對。程式之間交換資料時最常用的格式之一。">JSON</span>，不要 markdown 標記：
+{"title": "...", "summary": "...", "category": "..."}`</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">這是送給 AI 的「指令」，告訴它扮演什麼角色</div>
+            <div class="tl">規則一：標題不能超過 15 個字</div>
+            <div class="tl">規則二：摘要不能超過 50 個字</div>
+            <div class="tl">規則三：從四個分類中選一個最適合的</div>
+            <div class="tl">最重要的：回傳純 JSON 格式，方便程式直接使用</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title"
+            ><span
+              class="term"
+              data-definition="Prompt Engineering 是設計和優化 AI 提示詞的技術。透過精心設計的指令，你可以精準控制 AI 的輸出格式、風格和內容。"
+              >Prompt Engineering</span
+            >
+            的威力</span
+          >
+          <p>
+            這段提示詞就是整個 AI 功能的核心。改幾個字就能完全改變 AI
+            的行為。比如把「15 字」改成「30 字」，卡片標題就會變長。理解 prompt
+            engineering 讓你能精準控制 AI 的輸出。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 3: Parsing the AI Response ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">解析 AI 回應</h3>
+
+      <p class="animate-in">
+        AI
+        回傳的是一段文字，不是程式能直接用的資料。我們需要從這段文字中「挖出」JSON，再轉成程式能操作的<span
+          class="term"
+          data-definition="物件（Object）是程式中用來組織資料的結構，像一張表格一樣把相關的資料放在一起。例如一張卡片物件包含標題、摘要、分類三個欄位。"
+          >物件</span
+        >。
+      </p>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/card-generator.ts</span>
+          <pre>parseResponse(text: string): ParsedCard {
+  const match = text.match(/\{[\s\S]*\}/)
+  if (!match) {
+    throw new Error(`無法<span class="term" data-definition="解析（Parse）是把一段文字按照特定規則拆解、轉換成程式能理解的結構化資料的過程。">解析</span> AI 回應：${text}`)
+  }
+  const parsed = JSON.parse(match[0])
+  if (!parsed.title || !parsed.summary || !parsed.category) {
+    throw new Error('AI 回應缺少必要欄位')
+  }
+  return parsed as ParsedCard
+}</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">解析 AI 回傳的文字，找出裡面的卡片資料</div>
+            <div class="tl">
+              用<span
+                class="term"
+                data-definition="正則表達式（Regular Expression，簡稱 regex）是一種用特殊符號來描述文字模式的工具。例如 /\\{[\\s\\S]*\\}/ 表示「找到大括號包起來的所有內容」。"
+                >正則表達式</span
+              >找到 JSON（大括號包起來的部分）
+            </div>
+            <div class="tl">
+              如果找不到 JSON，就<span
+                class="term"
+                data-definition="拋出錯誤（throw Error）是程式遇到無法處理的狀況時，主動發出一個錯誤訊號。上層程式可以用 try-catch 來接住這個錯誤並做處理。"
+                >拋出錯誤</span
+              >
+            </div>
+            <div class="tl">把找到的 JSON 文字轉成程式能用的物件</div>
+            <div class="tl">檢查三個必要欄位是否都存在</div>
+            <div class="tl">如果缺少任何欄位，也拋出錯誤</div>
+            <div class="tl">通過所有檢查後，回傳解析好的卡片</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        AI 有時候會在 JSON 前後加上解釋文字。regex 的
+        <code>/\{[\s\S]*\}/</code> 就是用來「從一堆文字中挖出 JSON」的工具。
+      </p>
+    </div>
+
+    <!-- ═══════════════ Screen 4: The Complete Card Generation Flow ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">卡片生成完整流程</h3>
+
+      <p class="animate-in">
+        按下「下一步」，看看從組裝提示詞到產出一張完整卡片的完整旅程。
+      </p>
+
+      <div
+        class="flow-animation animate-in"
+        id="flow-module4"
+        data-steps='[
+  {"highlight":"flow-actor-1","label":"組裝提示詞：角色設定 + 規則 + 逐字稿"},
+  {"packet":true,"from":"actor-1","to":"actor-2","label":"把提示詞送給 Gemini 2.0 Flash 模型"},
+  {"highlight":"flow-actor-2","label":"Gemini 分析逐字稿，生成 JSON 回應"},
+  {"packet":true,"from":"actor-2","to":"actor-3","label":"回傳的文字中包含一段 JSON"},
+  {"highlight":"flow-actor-3","label":"用 regex 從回應中提取 JSON"},
+  {"highlight":"flow-actor-3","label":"驗證 title、summary、category 三個欄位"},
+  {"highlight":"flow-actor-3","label":"加上 UUID 和時間戳，組成完整卡片"}
+]'
+      >
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1">
+            <div class="flow-actor-icon">📝</div>
+            <span>Prompt<br />提示詞</span>
+          </div>
+          <div class="flow-actor" id="flow-actor-2">
+            <div class="flow-actor-icon">🤖</div>
+            <span
+              ><span
+                class="term"
+                data-definition="Google 開發的 AI 模型 API。這個 App 使用 Gemini 2.0 Flash 版本，速度快、成本低，適合即時生成教學卡片。"
+                >Gemini</span
+              >
+              API</span
+            >
+          </div>
+          <div class="flow-actor" id="flow-actor-3">
+            <div class="flow-actor-icon">📋</div>
+            <span>Card<br />卡片</span>
+          </div>
+        </div>
+        <div class="flow-packet"></div>
+        <div class="flow-step-label">按「下一步」開始</div>
+        <div class="flow-controls">
+          <button class="btn btn-primary flow-next-btn">下一步</button>
+          <button class="btn flow-reset-btn">重來</button>
+          <span class="flow-progress">Step 0 / 7</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 5: Quiz ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">隨堂測驗</h3>
+
+      <div class="quiz-container animate-in" id="quiz-module4">
+        <!-- Q1 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="沒錯！parseResponse 用 regex /\{[\s\S]*\}/ 來找出大括號包裹的部分。不管前後有多少文字，都能精準提取。"
+          data-explanation-wrong="關鍵在 regex：/\{[\s\S]*\}/。它會找到第一個 { 到最後一個 } 之間的所有內容。前後的文字完全不影響。"
+        >
+          <p class="quiz-question">
+            AI
+            回傳了這段文字：「好的，以下是卡片：{&quot;title&quot;:&quot;Props&quot;,&quot;summary&quot;:&quot;傳遞資料&quot;,&quot;category&quot;:&quot;concept&quot;}」。程式能正確處理嗎？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 不能，因為有多餘的文字
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 可以，regex 會自動提取
+              JSON 部分
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 不能，JSON 格式不正確
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div
+          class="quiz-question-block"
+          data-correct="C"
+          data-explanation-right="正確！只要在 systemPrompt 裡加一句「請用口語化的風格撰寫摘要」就行了。這就是 prompt engineering — 改幾個字就能改變 AI 行為。"
+          data-explanation-wrong="AI 的行為幾乎完全由提示詞決定。改 prompt 比改任何程式碼都快速有效。"
+        >
+          <p class="quiz-question">
+            你想讓 AI 用更口語的風格寫摘要。最快的方法是？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 修改 React 元件的顯示邏輯
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 換一個 AI 模型
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 修改 card-generator.ts
+              裡的提示詞
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="答對了！generate 方法有 try-catch，錯誤會透過 WebSocket 送回前端，ControlPage 會顯示一個紅色 toast 提示，4 秒後自動消失。"
+          data-explanation-wrong="看一下錯誤處理流程：card-generator 的 try-catch 捕捉錯誤 → ws-handler 把錯誤訊息送回前端 → ControlPage 顯示 error toast → 4 秒後自動清除。"
+        >
+          <p class="quiz-question">
+            如果 Gemini API 暫時無法連線，使用者會看到什麼？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 整個網頁當掉
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 一則錯誤訊息，4
+              秒後自動消失
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 什麼都不會發生
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">
+          檢查答案
+        </button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">
+          重新作答
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

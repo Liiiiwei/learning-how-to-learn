@@ -1,0 +1,506 @@
+<section class="module" id="module-3" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">03</span>
+      <h2 class="module-title">即時連線的秘密</h2>
+      <p class="module-subtitle">
+        對講機網路 — 伺服器隨時都能主動推送新卡片給每位學生。
+      </p>
+    </header>
+
+    <!-- ═══════════════ Screen 1: HTTP vs WebSocket ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">HTTP vs WebSocket</h3>
+
+      <p class="animate-in">
+        一般的網頁就像寄信 — 你發出請求，等對方回信。但教學看板需要的是即時對講
+        — 伺服器隨時都能主動推送新卡片給學生。
+      </p>
+
+      <div class="pattern-cards stagger-children">
+        <div class="pattern-card animate-in" style="--stagger-index: 0">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-error-light);
+              color: var(--color-error);
+            "
+          >
+            📮
+          </div>
+          <div class="pattern-title">
+            <span
+              class="term"
+              data-definition="HyperText Transfer Protocol — 瀏覽器和伺服器之間最基本的溝通方式。每次請求都是獨立的，伺服器回應後就結束。"
+              >HTTP</span
+            >
+            請求
+          </div>
+          <p class="pattern-desc">瀏覽器發問，伺服器回答</p>
+          <p class="pattern-desc">
+            每次都要重新建立<span
+              class="term"
+              data-definition="瀏覽器和伺服器之間建立的通訊通道。HTTP 每次請求都要重新建立，WebSocket 則保持開啟。"
+              >連線</span
+            >
+          </p>
+          <p class="pattern-desc">伺服器不能主動說話</p>
+          <p class="pattern-desc">像寄信：寄出後只能等回信</p>
+        </div>
+        <div class="pattern-card animate-in" style="--stagger-index: 1">
+          <div
+            class="pattern-icon"
+            style="
+              background: var(--color-success-light);
+              color: var(--color-success);
+            "
+          >
+            📡
+          </div>
+          <div class="pattern-title">
+            <span
+              class="term"
+              data-definition="一種讓瀏覽器和伺服器保持長期連線的通訊協定。雙方隨時都能互傳訊息，不需要每次重新建立連線。就像對講機頻道。"
+              >WebSocket</span
+            >
+          </div>
+          <p class="pattern-desc">雙方隨時都能說話</p>
+          <p class="pattern-desc">連線建立後一直保持開啟</p>
+          <p class="pattern-desc">伺服器可以主動推送</p>
+          <p class="pattern-desc">像對講機：按一下就能說話</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 2: The Message Protocol ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">訊息通訊協定</h3>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/types.ts</span>
+          <pre>export <span class="term" data-definition="type 是 TypeScript 用來定義資料形狀的關鍵字。它告訴程式：「這個東西長這樣」，幫助開發者避免傳錯資料。">type</span> ClientMessage =
+  | { type: 'create-room'; roomName: <span class="term" data-definition="string 是「字串」型別，代表一段文字。例如房間名稱、學生的逐字稿、卡片 ID 都是 string。">string</span> }
+  | { type: 'join-room'; roomId: string }
+  | { type: 'generate-card'; roomId: string;
+      transcript: string; category: CategoryId }
+  | { type: 'delete-card'; roomId: string;
+      cardId: string }
+  | { type: 'export-cards'; roomId: string }</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">定義瀏覽器可以送給伺服器的訊息種類</div>
+            <div class="tl">建立新房間：帶上課程名稱</div>
+            <div class="tl">加入房間：帶上房間 ID</div>
+            <div class="tl">生成卡片：帶上房間 ID、逐字稿、和分類</div>
+            <div class="tl">刪除卡片：帶上房間和卡片的 ID</div>
+            <div class="tl">匯出卡片：帶上房間 ID</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        這就像一本「通訊規範手冊」—
+        雙方事先約定好訊息的格式，就不會聽不懂對方在說什麼。
+      </p>
+
+      <p class="animate-in">
+        <span
+          class="term"
+          data-definition="型別（Type）是程式用來描述資料長什麼樣子的標籤。就像表格的欄位名稱，告訴你每格應該填什麼。"
+          >型別</span
+        >就是程式世界裡的「表格欄位」—
+        規定每筆資料該有哪些欄位、每個欄位該填什麼格式。
+      </p>
+    </div>
+
+    <!-- ═══════════════ Screen 3: Group Chat — Room Creation Flow ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">房間建立流程</h3>
+
+      <div class="chat-window animate-in" id="chat-module3">
+        <div class="chat-messages">
+          <div
+            class="chat-message"
+            data-msg="0"
+            data-sender="teacher"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-1)">
+              T
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-1)"
+                >Teacher</span
+              >
+              <p>我要建立一個房間，名稱是「React 入門」</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="1"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>收到！房間 ID 是 react-入門，已建立完成</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="2"
+            data-sender="teacher"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-1)">
+              T
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-1)"
+                >Teacher</span
+              >
+              <p>好，我開始上課了。把學生連結複製給大家</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="3"
+            data-sender="student"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-3)">
+              學
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-3)"
+                >Student</span
+              >
+              <p>我用連結加入房間 react-入門</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="4"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>歡迎！這是房間裡現有的 0 張卡片。目前 2 人在線</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="5"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>（廣播給所有人）線上人數更新：2 人</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="6"
+            data-sender="teacher"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-1)">
+              T
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-1)"
+                >Teacher</span
+              >
+              <p>按下 ⌘1，請幫我從逐字稿生成一張概念卡片</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="7"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>（廣播）卡片生成中...</p>
+            </div>
+          </div>
+
+          <div
+            class="chat-message"
+            data-msg="8"
+            data-sender="server"
+            style="display: none"
+          >
+            <div class="chat-avatar" style="background: var(--color-actor-2)">
+              S
+            </div>
+            <div class="chat-bubble">
+              <span class="chat-sender" style="color: var(--color-actor-2)"
+                >Server</span
+              >
+              <p>（廣播）新卡片來了！「什麼是 Props」— 傳遞資料的方式</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-typing" id="chat-module3-typing" style="display: none">
+          <div
+            class="chat-avatar"
+            id="chat-module3-typing-avatar"
+            style="background: var(--color-actor-2)"
+          >
+            S
+          </div>
+          <div class="chat-typing-dots">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <div class="chat-controls">
+          <button class="chat-next-btn">下一則</button>
+          <button class="chat-all-btn">播放全部</button>
+          <button class="chat-reset-btn">重來</button>
+          <span class="chat-progress">0 / 9 messages</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 4: Room Manager Code ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">Room Manager — 建立房間</h3>
+
+      <div class="translation-block animate-in">
+        <div class="translation-code">
+          <span class="translation-label">server/src/room-manager.ts</span>
+          <pre>createRoom(name: string): Room {
+  const id = (name.trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    || <span class="term" data-definition="UUID（Universally Unique Identifier）是一串隨機產生的 ID，幾乎不可能重複。當房間名稱是空的時候，就用 UUID 當作備用 ID。">uuidv4</span>().slice(0, 8))
+    .slice(0, 100)
+  const existing = this.rooms.get(id)
+  if (existing) return existing
+  const room: Room = {
+    id,
+    name,
+    cards: [],
+    connections: new <span class="term" data-definition="Set 是一種不允許重複元素的集合。用 Set 來追蹤房間裡的連線，確保同一個連線不會被記錄兩次。">Set</span>()
+  }
+  this.rooms.<span class="term" data-definition="Map 是一種「鍵值對」的資料結構，用一個 key 對應一個 value。這裡用房間 ID 當 key，房間物件當 value，方便快速查找。">set</span>(id, room)
+  return room
+}</pre>
+        </div>
+        <div class="translation-english">
+          <span class="translation-label">白話翻譯</span>
+          <div class="translation-lines">
+            <div class="tl">建立新房間的方法，接收房間名稱</div>
+            <div class="tl">
+              把名稱轉成 URL 友善的 ID（小寫、空格變成連字號、限制 100 字）
+            </div>
+            <div class="tl">檢查這個 ID 的房間是否已經存在</div>
+            <div class="tl">如果已存在，直接回傳那個房間（不會重複建立）</div>
+            <div class="tl">
+              如果不存在，建立一個新房間：有
+              ID、名稱、空的卡片清單、和連線追蹤器
+            </div>
+            <div class="tl">把新房間存進房間清單，然後回傳</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="animate-in">
+        名稱轉換成 ID 的過程叫做
+        <span
+          class="term"
+          data-definition="Slug 是一種把文字轉成 URL 友善格式的方式：去掉特殊字元、轉小寫、空格換成連字號。例如「React 入門」變成「react-入門」。"
+          >slug</span
+        >
+        轉換 — 讓人類看得懂的名稱，也能安全地放進網址裡。
+      </p>
+
+      <div class="callout callout-accent animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-content">
+          <span class="callout-title"
+            ><span
+              class="term"
+              data-definition="冪等（Idempotent）指的是：做一次和做十次結果一樣。例如 createRoom 先檢查是否已存在，所以重複呼叫不會建出第二個房間。這是後端設計裡非常重要的概念。"
+              >冪等</span
+            >操作</span
+          >
+          <p>
+            同一個老師重新整理頁面、重新連線，不會建出第二個房間 — 因為
+            createRoom
+            先檢查是否已存在。這種「做一次和做十次結果一樣」的設計叫做「冪等」，是後端開發裡非常重要的概念。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ Screen 5: Quiz ═══════════════ -->
+    <div class="screen">
+      <h3 class="screen-heading animate-in">隨堂測驗</h3>
+
+      <div class="quiz-container animate-in" id="quiz-module3">
+        <!-- Q1 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="正確！broadcast 函式只會發送給同一個房間的連線。每個房間是獨立的頻道。"
+          data-explanation-wrong="想一下 broadcast 的邏輯：它會查詢房間的 connections（連線清單），只發送給名單上的人。不同房間的人不在同一份名單裡。"
+        >
+          <p class="quiz-question">
+            如果有 3 個房間各有 10 個學生，當 A
+            房間的老師生成一張新卡片，誰會收到？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 所有 30 個學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 只有 A 房間的 10 個學生
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 只有 A 房間的老師
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="沒錯！createRoom 把名稱轉成小寫、空格換成連字號。所以「React 入門」變成「react-入門」，這讓 ID 可以直接用在 URL 裡。"
+          data-explanation-wrong="看一下 slug 轉換邏輯：name.trim().toLowerCase().replace(/\s+/g, '-')。先去掉頭尾空格，再全部小寫，最後把空格換成連字號。"
+        >
+          <p class="quiz-question">
+            老師把課程命名為 React 入門，房間 ID 會是什麼？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> React 入門
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> react-入門
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 一串隨機數字
+            </button>
+            <button
+              class="quiz-option"
+              data-value="D"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> react_入門
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div
+          class="quiz-question-block"
+          data-correct="B"
+          data-explanation-right="對！伺服器靠 ws.on close 事件來清除連線。如果這個事件沒正確觸發（例如網路斷線而非正常關閉），人數就不會更新。"
+          data-explanation-wrong="關鍵在於伺服器的 close 事件處理。當連線斷開時，伺服器要執行 removeConnection 並廣播新的人數。如果這個流程有問題，人數就會卡住。"
+        >
+          <p class="quiz-question">
+            學生關閉瀏覽器後，其他人的線上人數沒有減少。最可能的原因是什麼？
+          </p>
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              data-value="A"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> WebSocket 有延遲
+            </button>
+            <button
+              class="quiz-option"
+              data-value="B"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 伺服器沒有偵測到 close
+              事件
+            </button>
+            <button
+              class="quiz-option"
+              data-value="C"
+              onclick="selectOption(this)"
+            >
+              <span class="quiz-option-radio"></span> 學生端沒有顯示人數
+            </button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">
+          檢查答案
+        </button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">
+          重新作答
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
